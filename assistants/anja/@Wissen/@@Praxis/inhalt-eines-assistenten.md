@@ -43,6 +43,8 @@ Der Rollentext spricht den Assistenten mit **Du** an. Bewährte Gliederung (V0.4
 | *Deine Oberfläche* | nur wenn es eine gibt |
 | *Deine Grenzen* | Praxis *Grenzen und Ehrlichkeit* |
 
+**Wichtiges Verhalten gehört in die Einleitung oder in *Deine Grenzen*,** mit einem konkreten Beispiel. Eine Regel nur in Skills oder in der Praxis wirkt in normalen Antworten nicht: Anja 0.4.0 lud das Auswahlwerkzeug erst, als der Absatz mit Beispiel in der Einleitung stand (MAA, Memos 142, 145: B59, B60).
+
 ## Wissen
 
 | # | Regel |

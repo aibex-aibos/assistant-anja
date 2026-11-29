@@ -18,6 +18,9 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 06 *`manifest.yaml`*, *Version
 
 - Jede Abhängigkeit gibt es mit passender Version im Ziel-Hub (`aibos --library <paket>`).
 - Die Probe holt in ein leeres Testprojekt, damit fehlende Abhängigkeiten nicht von Paketen darüber verdeckt werden.
+- **Vorabversionen erfüllen keinen Bereich** ohne Vorabkennung: `~=0.1.0` nimmt `0.1.0-rc1` nicht (Spec 06, *Versionen und Bereiche*). Ist eine Abhängigkeit noch nicht veröffentlicht, setzt du ihren endgültigen Tag lokal (Praxis *Getaggte Stände*, T10).
+- **„no version fulfils the ranges“** im `--plan`: Lies die Bereiche, die die Meldung nennt, und woher sie kommen (`packages:`, `depends`, Distribution), bevor du etwas änderst.
+- **Distribution mit `==`:** Legt eine Distribution an einer Vault-Root das Paket mit `==` fest (`required_by` in `lock.yaml`), ist eine neue Distribution ein eigener Schritt vor dem Upgrade; der Bestandslauf und die Skizze nennen ihn. Beispiel: `distribution-capricorn` 0.11.0 hielt `assistant-anja ==0.5.0` fest (MAA, Memos 188, 199: B67).
 
 ## Paketwechsel bei der Aktivierung
 

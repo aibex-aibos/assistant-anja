@@ -1,6 +1,6 @@
 # Praxis — Testvorlagen
 
-Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 02 *Freigabe*; 04 *Umlenkung für Tests* (`AIBOS_HUBS`, `AIBOS_GITHUB`); 06 *Hub-Liste*, *Rückfluss* (Tests). AA-AIbex-AIOS, V0.4, Memos 19 (L4), 27, 44, 61, 62 (G1), 68, 71. MAA-Anja-AIOS-Expert, Memos 77, 80 (F28), 114, 122. Code-Repo `aibex-aibos`, `tests/hub/`, `tests/live/`.
+Quellen: Spec v0.7.3 (bis v0.6.6 mit „aios“), 02 *Freigabe*; 04 *Umlenkung für Tests* (`AIBOS_HUBS`, `AIBOS_GITHUB`); 06 *Hub-Liste*, *Rückfluss* (Tests). AA-AIbex-AIOS, V0.4, Memos 19 (L4), 27, 44, 61, 62 (G1), 68, 71. MAA-Anja-AIOS-Expert, Memos 77, 80 (F28), 114, 122. Code-Repo `aibex-aibos`, `tests/hub/`, `tests/live/`.
 
 Testvorlagen braucht, wer **automatische Tests** gegen Pakete schreibt: der Kernel und jedes Paket mit eigenem Code (Befehle, Arbeitspferde). Für ein einfaches Paket genügt die Probe.
 
@@ -16,6 +16,11 @@ Testvorlagen braucht, wer **automatische Tests** gegen Pakete schreibt: der Kern
 | E8 | **Vor dem ersten Lauf** `claude -p "ok"`: Bei 401 erneuert der User die Anmeldung im Terminal; sonst scheitern alle Läufe gleich | MAA, Memo 114 |
 | E9 | Das **Auswahlwerkzeug** wird headless abgelehnt (`permission_denials`); im nächsten Lauf antwortest du mit dem Text der gewählten Option. Was nur interaktiv geht (Auswahlwerkzeug sichtbar, Freigabe-Dialog des Hosts, Sitzungswerkzeuge), läuft als Subsession mit genanntem Modus | Abnahme Anja 0.4.0, Schritte 8, 19 |
 | E10 | **Schreiben außerhalb des Startverzeichnisses** braucht `--add-dir <ordner>`, und der Ordner muss existieren; ein fehlender hilft nicht. Schreiben in `.claude/` braucht immer den User | Vault-Root: `--add-dir <vault-root>` (MAA, Memo 122, H11) |
+| E11 | **Freigabe für Skripte:** Hat ein Skill ein Skript, nennt der Abnahmetest die Freigabe für die headless Läufe: `--allowedTools` für `python3 -I` und die Befehle, mit denen der Skill schreibt (z. B. `mkdir`, `git`). Der Hook von AIBOS gibt nur `aibos` frei und soll es dabei belassen | `skill-blog-pdf` 0.1.0: `python3 … blog_pdf.py check` erst mit `--allowedTools` (MAAP-Probe-Anja-061, Memo 15, B2) |
+| E12 | **Schlanke Testprojekte:** Testprojekte für headless Läufe eines Skills bekommen keinen Assistenten und möglichst wenig Master-Kontext; sonst lädt jeder Lauf zuerst etwa 90 000 Tokens. Wird der Assistent selbst getestet, behält er seinen Kontext | MSZ-Zerlegung-Beitrag: etwa 0,80 USD je Eval-Lauf, ein großer Teil Sockel (Memos 45, 48, 59) |
+| E13 | **Zweimal laufen:** Schritte, die vom Verhalten des Modells abhängen (ein Satz, die Reihenfolge von Text und Aufruf), laufen headless mindestens zweimal | Abnahme Anja 0.6.1, Schritt 5 |
+| E14 | **Fester Modus:** Eine interaktive Subsession hat einen festen Modus; der Schritt sagt, dass er während des Tests nicht wechselt, und prüft `permissionMode` in jedem Zug im Transkript | Abnahme Anja 0.4.0 (MAA, Memo 146) |
+| E15 | **Prüfskripte im Sandkasten** rufen einen Hook in dem Arbeitsverzeichnis auf, das das Hook-JSON als `cwd` nennt, weil der Weiterleiter die Version nach dem Arbeitsverzeichnis des Prozesses wählt. Hüllen um Weiterleiter, die das `HOME` von AIBOS setzen, reichen gesetzte Variablen durch | `AIBOS_HUBS="${AIBOS_HUBS:-…}"`; AIBOS 0.7.3 (AA, V0.7, Memos 132, 137: R47) |
 
 ## Zu beachten
 
@@ -25,7 +30,7 @@ Testvorlagen braucht, wer **automatische Tests** gegen Pakete schreibt: der Kern
 
 ## Beispielskripte für Hooks prüfen
 
-Ein Hook-Skript, das ein Paket als Beispiel mitbringt, prüfst du vor dem Paket mit **mindestens 15 Fällen** über alle Wege: `Write`, `Edit`, `Read`, `Bash` mit Anführungszeichen, `>`, `>>`, `2>&1`, Pipes und Ketten, dazu lesende Befehle, die durchgehen müssen. Jeder Fall ist ein JSON auf stdin mit dem erwarteten Exit-Code (`0` erlaubt, `2` blockiert). Ein Durchlauf für dieses Beispiel fand einen Fehler (Fall 17: `tee` hinter einer Pipe), der ohne die Fälle ins Paket gekommen wäre.
+Ein Hook-Skript, das ein Paket als Beispiel mitbringt, prüfst du vor dem Paket mit **mindestens 15 Fällen** über alle Wege: `Write`, `Edit`, `Read`, `Bash` mit Anführungszeichen, `>`, `>>`, `2>&1`, Pipes und Ketten, dazu lesende Befehle, die durchgehen müssen. Jeder Fall ist ein JSON auf stdin mit dem erwarteten Exit-Code (`0` erlaubt, `2` blockiert). Neben einzelnen Aufrufen gehören **Abläufe über mehrere Schritte** dazu: eine Datei neu schreiben und dann ändern, vor und nach dem Commit, im Worktree. Ein Hook für Claudia 0.2 bestand 20 von 20 Einzelfällen und sperrte trotzdem in einer parallelen Session die Korrektur eines eigenen, noch nicht committeten Tests (MAC-Claudia-SDLC-Playbook, Memos 48, 53: B49). Ein Durchlauf für dieses Beispiel fand einen Fehler (Fall 17: `tee` hinter einer Pipe), der ohne die Fälle ins Paket gekommen wäre.
 
 ```python
 #!/usr/bin/env python3

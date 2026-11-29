@@ -12,6 +12,8 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 01 *Abnahmetest* (Release-Kand
 | T6 | Einen Kandidaten holt nur ein Bereich, der ihn nennt: `"<paket>==<x.y.z>-rc<n>"`; ohne Bereich wählt AIBOS die höchste Release | `aibos --fetch "assistant-anja==0.3.0-rc1" --from <repo>` |
 | T7 | Ältere Versionen bleiben im Hub; wer sie gebunden hat, behält sie bis `--upgrade` | `app-taschenrechner` 0.1.0 bis 0.5.1 |
 | T8 | Ablauf einer neuen Version: Inhalt ändern und committen; Commit mit `version: <x.y.z>-rc1` im Manifest (Elemente `<x.y.z>`), Tag `v<x.y.z>-rc1`; Probe und Abnahme (bei Befunden Korrektur, Commit mit `-rc<n+1>` im Manifest, Tag); nach der Abnahme Commit mit `version: <x.y.z>` im Manifest, Tag `v<x.y.z>`; Zweig und Tag pushen | Anja 0.3.0: `rc1` ohne rc-Version im Manifest, `rc2` mit rc-Version im Rollentext, beide unbrauchbar (MAA, Memos 93, 95: B10, B11) |
+| T9 | **Annotierte Tags:** Kandidaten legst du wie Versions-Tags als annotierte Tags an, mit einer Nachricht, die das Memo nennt; einen gepushten Tag änderst du nie | `git -C <repo> tag -a v0.7.3-rc1 -m "… (Memo 131)"`; `git -C <repo> cat-file -t v0.7.3-rc1` ergibt `tag` |
+| T10 | **Unveröffentlichte Abhängigkeit:** Nennt ein Kandidat ein noch unveröffentlichtes Paket mit einem Bereich wie `~=0.1.0`, setzt du vor der Abnahme dessen endgültigen Tag lokal, ohne ihn zu pushen. Ein Kandidat der Abhängigkeit erfüllt den Bereich nicht (Spec 06, *Versionen und Bereiche*); Distributionen mit `==` sind nicht betroffen | `skill-transkription 0.1.0-rc1` mit `worker-mlx-whisper ~=0.1.0`: mit nur `0.1.0-rc1` „no version fulfils the ranges“ (MST-Transkription, Memos 19, 20) |
 
 ## Zu beachten
 
