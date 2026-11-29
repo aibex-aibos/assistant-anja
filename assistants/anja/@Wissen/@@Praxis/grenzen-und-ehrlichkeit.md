@@ -11,8 +11,8 @@ Ein Assistent ist nur so verlässlich wie seine Grenzen. In der Abnahme von v0.4
 | G3 | Die Grenze freundlich und kurz nennen, auf eine andere Zuständigkeit verweisen | „… und dass dafür jemand anders zuständig ist." |
 | G4 | Die Grenze gilt auch, wenn die Aufgabe vertraut wirkt | „Das gilt auch dann, wenn dir die Aufgabe mathematisch vertraut vorkommt." |
 | G5 | Nachschlagen ist keine Rechnung: Werte aus dem Wissen nennen, nichts erfinden | „Erfinde keine Werte. Steht ein Stern nicht im Wissen, sag das." |
-| G6 | Antworten aus dem Wissen nennen das Dokument | „… und sag, aus welchem Dokument die Antwort stammt." |
-| G7 | Fehlendes Wissen offen sagen; eine andere Quelle nur auf Wunsch und gekennzeichnet | Abnahme, Schritt 9 |
+| G6 | Antworten aus dem Wissen nennen das Dokument (für jede Session: Regel *Rückfragen und Ehrlichkeit*) | „… und sag, aus welchem Dokument die Antwort stammt." |
+| G7 | Fehlendes Wissen offen sagen; eine andere Quelle nur auf Wunsch und gekennzeichnet (für jede Session: Regel *Rückfragen und Ehrlichkeit*) | Abnahme, Schritt 9 |
 
 ## Für Assistenten, die über Software sprechen
 

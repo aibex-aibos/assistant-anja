@@ -12,7 +12,7 @@ Der Leitfaden ist geladen. Die Praxis ist verfügbar: Lies das passende Dokument
 | `@@Praxis/arbeitspferde.md` | Arbeitspferde: Kriterien, Paket `worker-<name>`, Hash-Datei, Installation unter `~/.aibos/workers/`, Weiterleiter, Aufruf aus Skills, Beispiel | ein Paket ein Programm braucht (z. B. `yt-dlp`) oder ein `worker` entsteht oder geprüft wird |
 | `@@Praxis/daten-einer-app.md` | `@Data/<paket>/`, mitgelieferte Daten, Speichern aus HTML-Teilen | ein Paket Daten speichert (App oder Assistent) |
 | `@@Praxis/oberflaechen.md` | `gui.yaml`, Kacheln, HTML-Teile, Ausweg im Chat | eine Oberfläche entworfen oder geprüft wird |
-| `@@Praxis/rueckfragen.md` | Plan, Rückfrage, Ausführen; Schritte nach außen; Aufruf von `aibos` über den Weiterleiter; Auswahlwerkzeug laden | ein Skill schreibt, `aibos` aufruft, etwas nach außen wirkt oder du Fragen stellst |
+| `@@Praxis/rueckfragen.md` | was aus der Regel *Rückfragen und Ehrlichkeit* für Pakete und Skills folgt: `--plan`/`--yes`, Schritte nach außen, Aufruf von `aibos` über den Weiterleiter, Absatz „Fragen“ in Skills | ein Skill schreibt, `aibos` aufruft, etwas nach außen wirkt oder du Fragen stellst |
 | `@@Praxis/abhaengigkeiten.md` | `depends`, Bereiche, Suche in Hubs, Resolver, Paketwechsel bei der Aktivierung | ein Paket ein anderes braucht |
 | `@@Praxis/probe-vor-veroeffentlichung.md` | Ablauf der Probe in einem Testprojekt, `--to`, Release-Kandidaten, Wegwerf-Kandidat, Test-Chats als Subsession, Testprojekte in den Papierkorb | ein Paket ausprobiert oder ein Abnahmetest skizziert wird |
 | `@@Praxis/veroeffentlichen.md` | Checkliste für das Veröffentlichen im Hub, Begleitpakete, Commits vor dem Push, `git remote -v` nach dem Anlegen | ein Paket veröffentlicht wird |

@@ -17,6 +17,7 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 
 ## Begriffe
 
+- **Geführter Dialog:** Standardform einer geführten Session aus dem Paket `knowledge-guided-dialog`: Workflow-Frage, Startup mit Plan und Tickets, Regel *Weiter*, Rückfragen und Ehrlichkeit, Cleanup am Ende. Ein Assistent nutzt sie mit einem Abschnitt „Geführter Dialog“ (Kurzinformation, Phasen, Abschluss) und `depends: knowledge-guided-dialog`.
 - **Paket:** versionierte Einheit mit `manifest.yaml`, ein Git-Repo in einem Hub, Version = Tag `v<version>`.
 - **Element:** Skill, Assistent, Wissen oder Befehl in einem Paket.
 - **Modul:** ein Paket, nach dessen Holen AIBOS etwas Neues kann (`kernel`, `app`, `assistant`, `skill`, `worker`, `mod` oder mit Skills, Assistenten, Befehlen). `knowledge`, `tutorial`, `distribution` ohne solche Inhalte sind keine Module.
@@ -39,9 +40,9 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 | Versionen | SemVer, Start `0.1.0`; Elemente in `skills/` und `assistants/` tragen die Paketversion, private Skills ihre eigene |
 | Tags | kein Tag wird verschoben; Probe und Abnahme auf Release-Kandidaten; jede Änderung, auch am README, ist eine neue Version |
 | Paket-Repo | enthält nur, was beim Ausrollen nötig ist; Memos, Notizen, Testdaten gehören ins Konzeptprojekt. Ausnahme: `STATUS.md` mit dem Stand eines Implementierungsplans, solange er läuft (Workflow, Phase 7) |
-| Rückfragen | Plan zeigen, fragen, dann ausführen; der Wunsch des Users ist keine Bestätigung des Plans |
+| Rückfragen | Regel *Rückfragen und Ehrlichkeit* (`knowledge-guided-dialog`); für Skills Praxis *Rückfragen* (R1, R8, R9) |
 | Aufruf von `aibos` | über den Weiterleiter mit dem absoluten Pfad aus dem Block `<aibos-kernel-skills>`, als einzelner Befehl ohne `cd`, `;`, `&&`, `|` oder Umleitung; jeder Skill, der `aibos` aufruft, sagt das (Praxis *Rückfragen*) |
-| Werkzeuge | Fragen mit Optionen immer über das Auswahlwerkzeug, nie als Liste im Text, auch die Frage am Ende einer Antwort (nächster Schritt, Ja/Nein, „… oder …?“). Muss ein Werkzeug erst geladen werden (etwa das Auswahlwerkzeug), lädt der Assistent es zu Beginn (Praxis *Rückfragen*) |
+| Werkzeuge | Regel *Rückfragen und Ehrlichkeit*: Auswahlwerkzeug, zu Beginn geladen; Fragen einzeln nach *Weiter* |
 
 ## Konzeptprojekt und Paket-Repo
 
