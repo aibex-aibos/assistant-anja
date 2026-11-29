@@ -1,5 +1,5 @@
 name: assistant-anja
-version: 0.7.0-rc1
+version: 0.7.0
 type: assistant
 description: Assistentin Anja, Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen
 requires:
