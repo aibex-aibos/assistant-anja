@@ -5,7 +5,7 @@ Umsetzungsplan: Memo 267 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | # | Schritt | Stand | Ergebnis |
 |---|---|---|---|
 | 1 | Workflow neu (Spec 03) | ☑ | `workflow.md` mit Phasen 1.1–6.2, Teil *Stufen*, Phasennummer, Artefakten, *Stand des Workflows*, verkürzter Form |
-| 2 | Rollentext (Spec 02) | ☐ | |
+| 2 | Rollentext (Spec 02) | ☑ | `ASSISTANT.md` 0.9.0: Verweis auf Startup und *Basisablauf*, Phasennummer im Prefix, *Dein Workflow* 1.1–6.2, Verbesserung nach V23 |
 | 3 | Leitfaden und Inhalt | ☐ | |
 | 4 | Praxis | ☐ | |
 | 5 | Private Skills (F96) | ☐ | |
