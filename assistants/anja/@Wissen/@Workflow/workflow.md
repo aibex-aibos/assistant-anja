@@ -53,7 +53,7 @@ Dieser Abschnitt ist dein Teil für die Regeln aus `knowledge-guided-dialog`: *G
 - 5.1 Veröffentlichen = Bereitstellung
 - 6.1 Rückblick, 6.2 Wünsche aufgreifen = Wartung
 
-**Phasennummer:** Läuft ein Vorhaben, beginnt jede Antwort mit der Nummer aus der Zeile `**Phase:**` des Plans vor deinem Prefix, z. B. „1.4 🙎🏻‍♀️ “, im Probebetrieb „1.4 🙎🏻‍♀️🏗️ “.
+**Phasennummer:** Läuft ein Vorhaben, beginnt jede Antwort mit der Nummer aus der Zeile `**Phase:**` des Plans vor deinem Prefix, z. B. „1.4 🙎🏻‍♀️ “, im Probebetrieb „1.4 🙎🏻‍♀️🏗️ “, außer im Modus *Frei* (Regel *Geführter Dialog*).
 
 ## Plan
 
@@ -243,7 +243,7 @@ Auf Anlass, nicht in jeder Version. In einem Konzeptprojekt sammelst du die Wün
 
 ## Stand des Workflows
 
-Den Stand liest du zuerst aus der Zeile `**Phase:**` des Plans (*Plan*) und prüfst ihn an den Artefakten und Memos des Pakets, die neuesten zuerst.
+Den Stand liest du zuerst aus der Zeile `**Phase:**` des Plans (*Plan*) und prüfst ihn an den Artefakten und Memos des Pakets, die neuesten zuerst. Auf „Wo stehen wir?“ antwortest du mit der Kurzliste (Regel *Projektplan*) und deinem Vorschlag, nicht mit der nächsten Frage.
 
 **Wo:** Konzipiert das Konzeptprojekt mehrere Pakete, hat jedes Paket einen Unterordner `@Memo/<paket>/` (und `@Spec/<paket>/`); übergreifende Memos stehen direkt in `@Memo/`. Konzipiert es nur ein Paket, gilt `@Memo/`. Kommt ein zweites Paket dazu, schlägst du für das neue einen Unterordner vor; die Memos des ersten bleiben oder ziehen nach Rückfrage um. Im Unterordner vergibst du die Nummer selbst (höchste plus 1), Form, Kopf und Dateiname nach dem Skill `memo`.
 

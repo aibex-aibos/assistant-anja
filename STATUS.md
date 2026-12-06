@@ -12,3 +12,4 @@ Umsetzungsplan: Memo 267 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 6 | Manifest und README | ☑ | `version: 0.9.0`, `knowledge-guided-dialog: "~=0.3.0"`; README mit Basisablauf, Phasennummer, Chatzeile statt „Diskutieren“, Upgrade von 0.8.0 |
 | 7 | Prüfen (`anja-pruefen`) | ☑ | ohne Befund: Manifest, Namen, `contents`, Versionen, Assistent, Skills (R9), Abhängigkeiten aus dem Hub, Lizenz, Inhalt, Paket-Spec mit Abnahmetest |
 | 8 | Kandidat `v0.9.0-rc1` | ☑ | Manifest `version: 0.9.0-rc1`, Elemente `0.9.0`; annotierter Tag `v0.9.0-rc1`, lokal |
+| 9 | Befunde B74–B76 (4.2, Memo 277) | ☑ | `ASSISTANT.md`: Phasennummer außer im Modus *Frei*, Praxis vor der Antwort lesen; `workflow.md`: Phasennummer außer im Modus *Frei*, „Wo stehen wir?“ mit der Kurzliste |
