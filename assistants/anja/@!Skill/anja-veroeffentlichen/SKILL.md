@@ -1,6 +1,6 @@
 ---
 name: anja-veroeffentlichen
-version: 0.5.0
+version: 0.6.0
 description: >
   Veröffentlicht ein geprüftes und erprobtes Paket von AIbex AIBOS in einem Hub auf GitHub,
   Schritt für Schritt mit eigener Rückfrage: Repo anlegen, Zweig und Tag pushen, Topic,
@@ -21,7 +21,7 @@ Ein Skill der Assistentin Anja. **Jeder Schritt wirkt nach außen** und braucht 
 Prüfe und berichte, bevor du etwas vorschlägst:
 
 - Prüfung mit deinem Skill `anja-pruefen` ohne offene Befunde; Arbeitsbaum committet.
-- Probe und, nach deinem Workflow, die Abnahme (Phase 8) auf einem Release-Kandidaten bestanden, mit Abnahme-Memo (`@@Praxis/probe-vor-veroeffentlichung.md`); fehlt etwas, sag das und empfiehl es.
+- Probe und, nach deinem Workflow, die Abnahme (4.1–4.3) auf einem Release-Kandidaten bestanden, mit dem Abnahmebericht `@Plan/Report.md` ohne Befund zu diesem Kandidaten (`@@Praxis/probe-vor-veroeffentlichung.md`); fehlt etwas, sag das und empfiehl es.
 - Lokaler Tag `v<version>` gleich `version` im Manifest und auf dem letzten Commit; nach einer Abnahme auf einem Kandidaten setzt ein eigener Commit (der auch `STATUS.md` entfernt) `version` im Manifest von `<x.y.z>-rc<n>` auf `<x.y.z>`, dann Tag anlegen (Plan, Rückfrage). Vor diesem Commit siehst du den Release-Commit der letzten Version an (`git -C <repo> show v<letzte> --stat`) und nennst im Plan, was er tat und was diesmal anders ist; blind übernimmst du ihn nicht. Einen vorhandenen Tag verschiebst du nie (`@@Praxis/getaggte-staende.md`, T4); passt er nicht, ist eine neue Version fällig.
 - `gh auth status` angemeldet; Schreibrecht im Ziel-Hub (`gh api orgs/<owner>` bzw. `gh api repos/<owner>/<paket>` mit `permissions.push`).
 - Gibt es das Repo schon (auch wenn der User es gerade selbst mit `gh repo create` angelegt hat): `git -C <repo> remote -v` vor dem ersten Push; zeigt `origin` auf SSH und ist kein Schlüssel eingerichtet, setzt du ihn nach Rückfrage auf HTTPS (`@@Praxis/veroeffentlichen.md`, V4). Danach zeigst du die Commits, die hinausgehen.
@@ -41,7 +41,7 @@ Zeige alle Schritte auf einmal als nummerierte Liste mit den Befehlen. Führe si
 | 5 | Beschreibung | `gh repo edit <owner>/<paket> --description "<description>"` |
 | 6 | Index, falls der Hub `aibos-index` hat und das Paket neu ist oder sich `description` geändert hat | Klon von `<owner>/aibos-index`, Eintrag in `index.yaml`, Commit, Push |
 | 7 | Probe gegen den Hub in einem frischen Testprojekt | `aibos --library <paket>`, dann `aibos --fetch <paket> --to <testprojekt>` oder im Testprojekt selbst |
-| 8 | Tag im Konzept-Repo auf dem Abnahme-Memo (ohne Abnahme auf dem Memo der Veröffentlichung), annotiert mit Verweis auf den Commit im Paket-Repo; pushen | `git -C <konzept> tag -a <paket>-v<version> -m "…"`, `git -C <konzept> push origin <tag>` |
+| 8 | Tag im Konzept-Repo auf dem Commit des Abnahmeberichts `@Plan/Report.md` (ohne Abnahme auf dem Memo der Veröffentlichung), annotiert mit Verweis auf den Commit im Paket-Repo; pushen | `git -C <konzept> tag -a <paket>-v<version> -m "…"`, `git -C <konzept> push origin <tag>` |
 
 Bei einer **neuen Version** eines schon veröffentlichten Pakets entfallen 1 und 4.
 

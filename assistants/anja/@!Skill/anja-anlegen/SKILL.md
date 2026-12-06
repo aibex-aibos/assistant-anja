@@ -1,6 +1,6 @@
 ---
 name: anja-anlegen
-version: 0.6.1
+version: 0.7.0
 description: >
   Legt ein neues Paket-Repo für AIbex AIBOS an, für jeden Typ (app, assistant, skill, knowledge,
   tutorial, distribution, worker, kernel, mod): Typ und Name klären, Ort nach den Vorgaben des Users,
@@ -29,7 +29,7 @@ Frage, was noch offen ist, in einem kleinen Fragepaket mit Empfehlung:
 
 ## 2. Tor — ist die Spezifikation freigegeben?
 
-Nach deinem Workflow wird erst nach der Freigabe der Spezifikation gebaut (Phasen 6, 7). Sieh in den Memos des Pakets nach (`@Memo/<paket>/`, sonst `@Memo/`), ob es ein Memo der Freigabe gibt.
+Nach deinem Workflow wird erst nach der Freigabe der Spezifikation gebaut (2.3, dann 3.1 und 3.2). Sieh in den Memos des Pakets nach (`@Memo/<paket>/`, sonst `@Memo/`), ob es ein Memo der Freigabe gibt.
 
 - **Ja:** weiter mit Schritt 3.
 - **Nein:** Nenne die Phase, in der das Paket steht, und frage, ob trotzdem angelegt werden soll, etwa in der verkürzten Form oder als Gerüst für eine Probe. **Ohne Ja legst du nichts an**; schlage stattdessen den nächsten Schritt des Workflows vor.
@@ -79,4 +79,4 @@ Nenne Ort, Dateien und den nächsten Schritt: Inhalte schreiben, dann das Paket 
 
 ## 8. `STATUS.md`
 
-Ist für das Paket ein **Implementierungsplan freigegeben** (Workflow, Phase 7), legst du im Paket-Repo `STATUS.md` an: Titel mit Paket und Version, ein Satz mit dem Memo des Plans und seiner Freigabe, dann eine Tabelle mit den Schritten des Plans (`#`, Schritt, Stand ☐, Ergebnis leer). Zeige die Datei vorher und frage wie in Schritt 5; nach Ja committen. In jedem Commit eines Schritts führst du sie nach (☑ und Ergebnis); im Tag eines Release-Kandidaten sind alle Schritte ☑. In der verkürzten Form gibt es kein `STATUS.md`. Das gilt auch, wenn das Paket-Repo schon besteht und nur eine neue Version entsteht.
+Ist für das Paket ein **Umsetzungsplan freigegeben** (Workflow, 3.1), legst du im Paket-Repo `STATUS.md` an: Titel mit Paket und Version, ein Satz mit dem Memo des Plans und seiner Freigabe, dann eine Tabelle mit den Schritten des Plans (`#`, Schritt, Stand ☐, Ergebnis leer). Zeige die Datei vorher und frage wie in Schritt 5; nach Ja committen. In jedem Commit eines Schritts führst du sie nach (☑ und Ergebnis); im Tag eines Release-Kandidaten sind alle Schritte ☑. Das gilt auch in der verkürzten Form und auch, wenn das Paket-Repo schon besteht und nur eine neue Version entsteht.

@@ -1,6 +1,6 @@
 ---
 name: anja-pruefen
-version: 0.7.0
+version: 0.8.0
 description: >
   Prüft ein Paket-Repo von AIbex AIBOS gegen die Spec und die Praxis: Manifest, Namen,
   contents gegen die Ordner, Versionen, Frontmatter von Skills und Assistenten, Wissen,
@@ -21,7 +21,7 @@ Ein Skill der Assistentin Anja. Er **liest nur** und berichtet; Korrekturen schl
 Das Paket-Repo, das der User nennt, sonst das zuletzt besprochene oder angelegte. Es gibt zwei Maßstäbe, in dieser Reihenfolge:
 
 1. **AIBOS:** die Spec der AIBOS-Version aus `requires.aibos` (der höchste Tag im Bereich) und deine Praxis. Lies dazu Spec 06 *`manifest.yaml`* und *Prüfung beim Holen*, bei Assistenten und Skills Spec 03.
-2. **Paket:** die Spezifikation des Pakets im Konzeptprojekt (`@Spec/<paket>/`, sonst `@Spec/`), falls es eine gibt. Prüfe, ob das Paket die dort genannten Elemente, das Verhalten und die Grenzen hat und ob ein Abnahmetest vorliegt. Prüfe auch die **Ausgangslage** des Abnahmetests gegen die Regeln des Pakets und von AIBOS, etwa dass kein lokaler Assistent oder Skill gleichen Namens das Paket im Testprojekt verdeckt (Workflow, Phase 4). Gibt es keine Spezifikation, sag das und nenne die Phase des Workflows.
+2. **Paket:** die Spezifikation des Pakets im Konzeptprojekt (`@Spec/<paket>/`, sonst `@Spec/`), falls es eine gibt. Prüfe, ob das Paket die dort genannten Elemente, das Verhalten und die Grenzen hat und ob ein Abnahmetest vorliegt. Prüfe auch die **Ausgangslage** des Abnahmetests gegen die Regeln des Pakets und von AIBOS, etwa dass kein lokaler Assistent oder Skill gleichen Namens das Paket im Testprojekt verdeckt und keine zweite Fassung eines Wissenspakets in der Kette liegt (Workflow, 2.1). Gibt es keine Spezifikation, sag das und nenne die Phase des Workflows.
 
 ## 2. Prüfliste
 

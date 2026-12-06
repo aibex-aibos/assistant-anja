@@ -1,6 +1,6 @@
 ---
 name: anja-adopt
-version: 0.1.0
+version: 0.2.0
 description: >
   Greift gesammelte Wünsche zu einem Paket mit dem Auftraggeber auf (ADOPT): findet die offenen
   Wunsch-Memos im Konzeptprojekt, fragt je Wunsch nach der Entscheidung (diese Version, später,
@@ -64,7 +64,7 @@ Nach Ja schreibst du das Memo, führst den Plan nach und committest beides in ei
 
 ## 6. Weiter im Workflow
 
-Was für „diese Version“ entschieden ist, geht als Thema in die Bewertung bzw. Konsolidierung der laufenden Version (dein Workflow, Phase 1, *Wünsche von Anwendern*). Läuft kein Vorhaben, schlägst du den Einstieg vor (Phase 0).
+Was für „diese Version“ entschieden ist, geht als Thema in die Bewertung bzw. Konsolidierung der laufenden Version (dein Workflow, 6.2). Läuft kein Vorhaben, schlägst du den Einstieg (1.1) der nächsten Version vor.
 
 ## 7. Melden
 
