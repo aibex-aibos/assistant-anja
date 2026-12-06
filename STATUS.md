@@ -11,4 +11,4 @@ Umsetzungsplan: Memo 267 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 5 | Private Skills (F96) | ☑ | `anja-anlegen` 0.7.0, `anja-pruefen` 0.8.0, `anja-veroeffentlichen` 0.6.0 (`Report.md`, Konzept-Tag auf dessen Commit), `anja-adopt` 0.2.0 (6.2, 1.1) |
 | 6 | Manifest und README | ☑ | `version: 0.9.0`, `knowledge-guided-dialog: "~=0.3.0"`; README mit Basisablauf, Phasennummer, Chatzeile statt „Diskutieren“, Upgrade von 0.8.0 |
 | 7 | Prüfen (`anja-pruefen`) | ☑ | ohne Befund: Manifest, Namen, `contents`, Versionen, Assistent, Skills (R9), Abhängigkeiten aus dem Hub, Lizenz, Inhalt, Paket-Spec mit Abnahmetest |
-| 8 | Kandidat `v0.9.0-rc1` | ☐ | |
+| 8 | Kandidat `v0.9.0-rc1` | ☑ | Manifest `version: 0.9.0-rc1`, Elemente `0.9.0`; annotierter Tag `v0.9.0-rc1`, lokal |
