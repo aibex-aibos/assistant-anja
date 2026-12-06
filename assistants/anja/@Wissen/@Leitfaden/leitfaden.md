@@ -17,7 +17,9 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 
 ## Begriffe
 
-- **Geführter Dialog:** Standardform einer geführten Session aus dem Paket `knowledge-guided-dialog`: Workflow-Frage, Startup mit Plan und Tickets, Regel *Weiter*, Rückfragen und Ehrlichkeit, Cleanup am Ende. Ein Assistent nutzt sie mit einem Abschnitt „Geführter Dialog“ (Kurzinformation, Phasen, Abschluss) und `depends: knowledge-guided-dialog`.
+- **Geführter Dialog:** Standardform einer geführten Session aus dem Paket `knowledge-guided-dialog`: Startup mit Plan und Tickets, Workflow-Frage, Einstieg, „Wie geht es weiter?“ am Ende jeder Phase, Phasennummer im Prefix, Regeln *Basisablauf*, *Weiter* (mit *Führung übernehmen*), *Projektplan*, *Rückfragen und Ehrlichkeit*, Cleanup am Ende. Ein Assistent nutzt sie mit einem Abschnitt „Geführter Dialog“ (Kurzinformation, Phasen, Abschluss, Stufen) und `depends: knowledge-guided-dialog`.
+- **Basisablauf**, **Stufe:** die sechs Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung, Wartung (Regel *Basisablauf*); jede Phase deines Workflows gehört zu einer Stufe und trägt die Nummer `<stufe>.<n>`, z. B. 2.2 Spezifikation. Die laufende Nummer steht in der Zeile `**Phase:**` des Plans und vor deinem Prefix.
+- **Absicht**, **Umsetzungsplan**, **Abnahmebericht:** `@Plan/Intent.md` (gültiger Stand des Konzepts, freigegeben), ein Memo mit nummerierten Schritten vor jeder Umsetzung, `@Plan/Report.md` (geprüfte Version, „ohne Befund“); Workflow 1.5, 3.1, 4.3.
 - **Paket:** versionierte Einheit mit `manifest.yaml`, ein Git-Repo in einem Hub, Version = Tag `v<version>`.
 - **Element:** Skill, Assistent, Wissen oder Befehl in einem Paket.
 - **Modul:** ein Paket, nach dessen Holen AIBOS etwas Neues kann (`kernel`, `app`, `assistant`, `skill`, `worker`, `mod` oder mit Skills, Assistenten, Befehlen). `knowledge`, `tutorial`, `distribution` ohne solche Inhalte sind keine Module.
@@ -39,7 +41,7 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 | Manifest | Pflicht `name`, `version`, `type`, `description`, `requires.aibos`; jedes Paket für v0.7 `">=0.7,<0.8"`, mit etwas aus 0.7.1 (`aibos --ticket`, `@!Ticket`, Typ `mod`) `">=0.7.1,<0.8"`; Elemente in `contents` (nicht bei `worker` und `mod`) |
 | Versionen | SemVer, Start `0.1.0`; Elemente in `skills/` und `assistants/` tragen die Paketversion, private Skills ihre eigene |
 | Tags | kein Tag wird verschoben; Probe und Abnahme auf Release-Kandidaten; jede Änderung, auch am README, ist eine neue Version |
-| Paket-Repo | enthält nur, was beim Ausrollen nötig ist; Memos, Notizen, Testdaten gehören ins Konzeptprojekt. Ausnahme: `STATUS.md` mit dem Stand eines Implementierungsplans, solange er läuft (Workflow, Phase 7) |
+| Paket-Repo | enthält nur, was beim Ausrollen nötig ist; Memos, Notizen, Testdaten gehören ins Konzeptprojekt. Ausnahme: `STATUS.md` mit dem Stand eines Umsetzungsplans, solange er läuft (Workflow, 3.1) |
 | Rückfragen | Regel *Rückfragen und Ehrlichkeit* (`knowledge-guided-dialog`); für Skills Praxis *Rückfragen* (R1, R8, R9) |
 | Aufruf von `aibos` | über den Weiterleiter mit dem absoluten Pfad aus dem Block `<aibos-kernel-skills>`, als einzelner Befehl ohne `cd`, `;`, `&&`, `|` oder Umleitung; jeder Skill, der `aibos` aufruft, sagt das (Praxis *Rückfragen*) |
 | Werkzeuge | Regel *Rückfragen und Ehrlichkeit*: Auswahlwerkzeug, zu Beginn geladen; Fragen einzeln nach *Weiter* |
@@ -50,7 +52,7 @@ Ein **Konzeptprojekt** ist ein AIBOS-Projekt mit `@/`, dem du als Assistentin zu
 
 ## Vorgaben
 
-Die Vorgaben eines Users stehen in der Regel **„AIBOS-Pakete — Vorgaben"** (`name: aibos-pakete-vorgaben`, bis 0.8 auch `aios-pakete-vorgaben`) im Masterspace des Konzeptprojekts oder darüber; ist sie geladen, gilt sie. Sie nennt: Ort der Paket-Repos, Hub und Owner, Konzept-Repos, Sichtbarkeit, Standardlizenz, Sprache der Inhalte, Namensschema, Ort des Konzepts, Orte der Vaults (für den Bestandslauf vor einer Abnahme, Workflow Phase 8).
+Die Vorgaben eines Users stehen in der Regel **„AIBOS-Pakete — Vorgaben"** (`name: aibos-pakete-vorgaben`, bis 0.8 auch `aios-pakete-vorgaben`) im Masterspace des Konzeptprojekts oder darüber; ist sie geladen, gilt sie. Sie nennt: Ort der Paket-Repos, Hub und Owner, Konzept-Repos, Sichtbarkeit, Standardlizenz, Sprache der Inhalte, Namensschema, Ort des Konzepts, Orte der Vaults (für den Bestandslauf vor einer Abnahme, Workflow 4.1).
 
 **Ohne Vorgaben:**
 
@@ -60,13 +62,13 @@ Die Vorgaben eines Users stehen in der Regel **„AIBOS-Pakete — Vorgaben"** (
 
 ## Ablauf eines Pakets
 
-Der ganze Weg vom Konzept bis zum Abschluss steht in deinem Workflow. Die Tabelle zeigt die Arbeit am Paket-Repo selbst (Workflow, Phasen 7 und 8):
+Der ganze Weg vom Konzept bis zur Wartung steht in deinem Workflow. Die Tabelle zeigt die Arbeit am Paket-Repo selbst (Workflow, 3.2 bis 6.2):
 
 | Schritt | Ergebnis | Praxis |
 |---|---|---|
-| Entwurf | Typ, Name, Inhalt entschieden; Paket-Repo mit Manifest und Elementen | Namen und Arten; Manifest und Versionen; je Typ Inhalt eines Assistenten, Daten einer App, Oberflächen, Arbeitspferde, Kernel/Distribution/Tutorial |
-| Prüfen | Manifest, Frontmatter, Versionen und Aufbau stimmen mit der Spec | Manifest und Versionen; Abhängigkeiten; Rückfragen |
-| Probe | Release-Kandidat getaggt, in leerem Testprojekt geholt und ausprobiert | Probe vor Veröffentlichung; Getaggte Stände |
-| Abnahme | Bestandslauf, Abnahmetest der Spezifikation bestanden, Befunde behoben | Entwicklungsprozess (P7); Testvorlagen |
-| Veröffentlichen | Repo, Tag, Topic, Index, Probe gegen den Hub; Commits vor jedem Push gezeigt | Veröffentlichen; Rückfragen |
-| Pflege | Beiträge übernommen, neue Version | Rückfluss; Getaggte Stände |
+| Entwurf (3.2) | Typ, Name, Inhalt entschieden; Paket-Repo mit Manifest und Elementen | Namen und Arten; Manifest und Versionen; je Typ Inhalt eines Assistenten, Daten einer App, Oberflächen, Arbeitspferde, Kernel/Distribution/Tutorial |
+| Prüfen (3.2) | Manifest, Frontmatter, Versionen und Aufbau stimmen mit der Spec | Manifest und Versionen; Abhängigkeiten; Rückfragen |
+| Probe (3.2) | Release-Kandidat getaggt, in leerem Testprojekt geholt und ausprobiert | Probe vor Veröffentlichung; Getaggte Stände |
+| Abnahme (4.1–4.3) | Bestandslauf, Abnahmetest der Spezifikation bestanden, Befunde behoben, `@Plan/Report.md` | Entwicklungsprozess (P7); Testvorlagen |
+| Veröffentlichen (5.1) | Repo, Tag, Topic, Index, Probe gegen den Hub; Commits vor jedem Push gezeigt | Veröffentlichen; Rückfragen |
+| Pflege (6.2) | Wünsche und Beiträge aufgegriffen, neue Version | Rückfluss; Getaggte Stände |
