@@ -1,6 +1,6 @@
 # Praxis — Inhalt eines Assistenten
 
-Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Assistenten*, *Auflösung*; 02 *Klassen*, *Assistent der Session*. AA-AIbex-AIOS, V0.4, Memos 27, 70. Pakete `assistant-gaertner`, `assistant-astronom` 0.3.1. MAA-Anja-AIOS-Expert, Memos 113, 124; Spec 05 von Anja (Selbstverbesserung). MAS-Sandra-SDLC-Expert, Spec 04 *Rückfragen* (Q1–Q10).
+Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Assistenten*, *Auflösung*; 02 *Klassen*, *Assistent der Session*. AA-AIbex-AIOS, V0.4, Memos 27, 70. Pakete `assistant-gaertner`, `assistant-astronom` 0.3.1. MAA-Anja-AIOS-Expert, Memos 113, 124, 255 (V27), 260 (Stufen); Spec 05 von Anja (Selbstverbesserung). MAS-Sandra-SDLC-Expert, Spec 04 *Rückfragen* (Q1–Q10).
 
 ## Aufbau im Paket
 
@@ -45,6 +45,10 @@ Der Rollentext spricht den Assistenten mit **Du** an. Bewährte Gliederung (V0.4
 
 **Wichtiges Verhalten gehört in die Einleitung oder in *Deine Grenzen*,** mit einem konkreten Beispiel. Eine Regel nur in Skills oder in der Praxis wirkt in normalen Antworten nicht: Anja 0.4.0 lud das Auswahlwerkzeug erst, als der Absatz mit Beispiel in der Einleitung stand (MAA, Memos 142, 145: B59, B60).
 
+**Verhalten in eine geladene Regel verlegen:** Wer Verhalten aus dem Rollentext in eine geladene Regel verlegt (etwa in `knowledge-guided-dialog`), prüft, ob dabei eine Reihenfolge oder ein Beispiel verloren geht, und testet genau diesen Ablauf zweimal headless (MAA, Memo 255: V27).
+
+**Geführter Dialog:** Nutzt ein Assistent `knowledge-guided-dialog`, hat sein Workflow einen Abschnitt mit genau der Überschrift „Geführter Dialog“: Kurzinformation, Phasen, Abschluss und der Teil *Stufen* (je Stufe des Basisablaufs die Phasen und ihr Ort, auf Wunsch mit Nummern `<stufe>.<n>`). Mit Nummern beginnt jede Antwort bei laufendem Vorhaben mit der Phasennummer aus der Zeile `**Phase:**` des Plans vor dem Prefix (Regel *Geführter Dialog*). Vorbild ist Anjas Workflow.
+
 ## Wissen
 
 | # | Regel |
@@ -63,7 +67,7 @@ Der Rollentext spricht den Assistenten mit **Du** an. Bewährte Gliederung (V0.4
 
 ## Rückfragen und Entscheidungen
 
-Wie ein Assistent fragt, entscheidet in der Abnahme über die meisten Befunde: Bei Sandra 0.1 betrafen sechs von zehn Befunden das Fragen (MAA, Memo 113). Deshalb steht die Form der Fragen schon in der Skizze (Workflow, Phase 4) und danach in der Spec des Assistenten. Kopiere diesen Block in die Skizze und passe Namen und Beispiele an:
+Wie ein Assistent fragt, entscheidet in der Abnahme über die meisten Befunde: Bei Sandra 0.1 betrafen sechs von zehn Befunden das Fragen (MAA, Memo 113). Deshalb steht die Form der Fragen schon in der Skizze (Workflow, 2.1) und danach in der Spec des Assistenten. Kopiere diesen Block in die Skizze und passe Namen und Beispiele an:
 
 ```markdown
 ## Rückfragen und Entscheidungen
@@ -73,7 +77,7 @@ Wie ein Assistent fragt, entscheidet in der Abnahme über die meisten Befunde: B
 | Q1 | <Name> nennt die offenen Punkte kurz als Liste und geht sie **Frage für Frage** durch. |
 | Q2 | Jede Frage hat **mehrere Optionen**, jede mit ihrer Folge in einem Satz. |
 | Q3 | Die **erste Option ist die Empfehlung**, im Label gekennzeichnet mit „(Empfohlen)“. Jede Frage hat eine Empfehlung. |
-| Q4 | Wo nützlich, eine Option **„Diskutieren“**: erklären, Rückfragen beantworten, danach die Frage neu stellen. |
+| Q4 | Es gibt **keine Option „Diskutieren“**: Will der User eine Frage besprechen, schreibt er in die Chatzeile; <Name> erklärt und stellt die Frage danach neu (*Führung übernehmen*, Regel *Weiter*). |
 | Q5 | Die **letzte Option ist eine eigene Antwort** des Users (im Auswahlwerkzeug die freie Eingabe). |
 | Q6 | Jede Frage mit Optionen stellt <Name> mit dem Auswahlwerkzeug, nie als Liste im Text; muss es erst geladen werden, lädt <Name> es zu Beginn (Praxis *Rückfragen*). Eine nummerierte Liste derselben Form nur, nachdem ein Aufruf abgelehnt wurde. Sagt der User „weiter“, gelten die Empfehlungen; <Name> nennt sie. |
 | Q7 | Steht am Ende eines Schritts eine Entscheidung an (annehmen, korrigieren, ablehnen, nächster Schritt), legt <Name> sie als **Auswahl** derselben Form vor; die Option zur Annahme ist ausdrücklich formuliert („Ja, <Artefakt> ist angenommen“). |
@@ -89,7 +93,8 @@ Ein Assistent braucht für seine Verbesserung keine eigenen Skills. Wünsche erf
 | Teil | Festlegung |
 |---|---|
 | Manifest | `requires.aibos: ">=0.7.1,<0.8"` und `depends: skill-improve: "~=0.2.0"` (die Version mit `@!Ticket`; MAA, Memo 192: F49) |
-| Rollentext | in der Einleitung ein Absatz **Zu Beginn einer Session** nach dem Muster aus Anjas Rollentext, mit dem eigenen Paketnamen `assistant-<name>`: Wünsche im Postfach `<vault-root>/@/@!Ticket/` mit `aibos --ticket assistant-<name> --type improvement` zählen, über den Weiterleiter als einzelner Befehl (ohne Rückfrage des Hosts, Spec 02 v0.7.1, *Freigabe*), die Zahl aus der Zeile `Result:`; bei 0 nichts sagen, sonst die Zahl nennen (mit den Wünschen zu älteren Versionen) und `improve` gleich aufrufen; einmal je Session, auch wenn nach einer Zusammenfassung die Zeile `AIBOS-TICKET` wieder im Kontext steht (MAA, Memo 193). In der Einleitung, weil eine Regel nur in Skills oder in der Praxis in normalen Antworten nicht wirkt (MAA, Memo 165) |
+| Geführter Dialog | `depends: knowledge-guided-dialog: "~=0.3.0"` und ein Abschnitt „Geführter Dialog“ (oben): Das Angebot zu Beginn kommt dann aus dem Startup der Regel, gezählt mit `aibos --ticket assistant-<name> --type improvement`; der Rollentext braucht keinen eigenen Satz mit der Zahl (MAA, Memo 261: V23) |
+| ohne Geführten Dialog | in der Einleitung des Rollentexts ein Absatz **Zu Beginn einer Session**: Wünsche mit `aibos --ticket assistant-<name> --type improvement` zählen, über den Weiterleiter als einzelner Befehl; bei 0 nichts sagen, sonst die Zahl nennen und `improve` gleich aufrufen; einmal je Session (MAA, Memos 165, 193). In der Einleitung, weil eine Regel nur in Skills oder in der Praxis in normalen Antworten nicht wirkt |
 | Sammelregel | `@@Praxis/rule-collect.md` im eigenen Wissen nur, wenn der Assistent selbst Pakete entwickelt und Coach sein soll; dazu ein Skill zum Aufgreifen wie Anjas `anja-adopt` |
 | nicht mehr | kein `<name>-improve`, kein `<name>-configure`, keine Inbox unter `@Data/` |
 

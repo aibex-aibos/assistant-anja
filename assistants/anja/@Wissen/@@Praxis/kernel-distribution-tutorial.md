@@ -11,7 +11,7 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 01 *Begriffe*, *Abnahmetest*; 
 | K2a | Die Kernel-Skills `aibos-*` und der Alias `gui` werden im A/W als dünne Hüllen an der Vault-Root und in jedem Projekt registriert und stehen im Block `<aibos-kernel-skills>` des Master-Kontexts; global registriert AIBOS seit v0.6 nichts |
 | K3 | Topic `aibos-core`, nicht `aibos-package`, und kein Eintrag in `aibos-index`; so listet `aibos --library` ihn nicht |
 | K4 | Code-Repo mit Code, Tests, Spec, Doku; Konzept und Gründe in einem eigenen Konzept-Repo (bei AIbex `aibex-aibos/aibex-aibos` und `aibex-aibos/AA-AIbex-AIOS`) |
-| K5 | Release: `VERSION` und `manifest.yaml`, Specs von *Entwurf* auf *Spec*, Tests und Live-Tests grün; Abnahme auf dem Arbeitsrechner nach dem Abnahmetest der Spec auf Release-Kandidaten `v<x.y.z>-rc<n>` (je Befund ein neuer, Distributionen mit derselben Nummer); vorher ein voller Bestandslauf (Workflow, Phase 8); danach `v<x.y.z>` taggen, Begleitpakete vorher oder mit veröffentlichen, Tag pushen und gleichnamigen Tag im Konzept-Repo auf dem Abnahme-Memo |
+| K5 | Release: `VERSION` und `manifest.yaml`, Specs von *Entwurf* auf *Spec*, Tests und Live-Tests grün; Abnahme auf dem Arbeitsrechner nach dem Abnahmetest der Spec auf Release-Kandidaten `v<x.y.z>-rc<n>` (je Befund ein neuer, Distributionen mit derselben Nummer); vorher ein voller Bestandslauf (Workflow, 4.1); danach `v<x.y.z>` taggen, Begleitpakete vorher oder mit veröffentlichen, Tag pushen und gleichnamigen Tag im Konzept-Repo auf dem Commit des Abnahmeberichts `@Plan/Report.md` |
 | K6 | Vorlage für einen neuen Kernel: das Code-Repo `aibex-aibos/aibex-aibos` |
 
 ## Distribution

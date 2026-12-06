@@ -16,7 +16,7 @@ Jeder Schritt ist nach außen wirksam und bekommt eine **eigene Rückfrage**.
 | V8 | Eintrag in `aibos-index` des Hubs (`index.yaml`: `name`, `type`, `description`), falls der Hub einen Index hat | Commit und Push in `<owner>/aibos-index` |
 | V9 | Beschreibung des Repos setzen (ein Satz, wie `description`) | `gh repo edit <owner>/<paket> --description "…"` |
 | V10 | Probe gegen den echten Hub in einem frischen Testprojekt | `aibos --library <paket>`, `aibos --fetch <paket> --to <testprojekt>` |
-| V11 | Tag `<paket>-v<version>` im Konzept-Repo auf dem Abnahme-Memo (ohne Abnahme auf dem Memo der Veröffentlichung), mit Verweis auf den Commit im Paket-Repo; pushen (V5 gilt auch hier) | annotierter Tag |
+| V11 | Tag `<paket>-v<version>` im Konzept-Repo auf dem Commit des Abnahmeberichts `@Plan/Report.md` (ohne Abnahme auf dem Memo der Veröffentlichung), mit Verweis auf den Commit im Paket-Repo; pushen (V5 gilt auch hier) | annotierter Tag |
 | V12 | Ergebnis als Memo im Konzeptprojekt | — |
 
 ## Zu beachten

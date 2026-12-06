@@ -1,6 +1,6 @@
 # Praxis — Probe vor Veröffentlichung
 
-Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Registrieren* (Wirksamkeit), *Wechsel*; 05 *Namensregel*; 06 *Holen* (Pflegeprojekte, Prüfung beim Holen, Schritt 8), *Versionen und Bereiche*. AA-AIbex-AIOS, V0.4, Memos 44, 61, 62, 66. MAA-Anja-AIOS-Expert, Memos 76, 77, 78 (F22, F23), 113, 120 (R13).
+Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Registrieren* (Wirksamkeit), *Wechsel*; 05 *Namensregel*; 06 *Holen* (Pflegeprojekte, Prüfung beim Holen, Schritt 8), *Versionen und Bereiche*. AA-AIbex-AIOS, V0.4, Memos 44, 61, 62, 66. MAA-Anja-AIOS-Expert, Memos 76, 77, 78 (F22, F23), 113, 120 (R13), 255 (V28), 263 (F97).
 
 | # | Schritt | Wie |
 |---|---|---|
@@ -29,5 +29,7 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Registrieren* (Wirksamkeit
 - **Interaktiv zuletzt:** Interaktive Schritte als Subsession laufen zuletzt oder in einem eigenen Testprojekt, damit headless Schritte danach keinen Stand sehen, den die Subsession hinterlassen hat (KRG, Memo 18, R2).
 - **Zwei Läufe für eine Formulierung:** Verlangt eine Regel eine Formulierung, gilt der Schritt erst, wenn zwei headless Läufe sie einhalten (KRG, Memo 18, R3).
 - **Wegwerf-Projekt für Wiederholungen:** Ändert ein Schritt die Art des Testprojekts (etwa zum Konzeptprojekt), nennt der Abnahmetest ein Wegwerf-Projekt, in dem davor liegende Schritte wiederholt werden.
-- **Wegwerf-Kandidat schon in der Skizze:** Bevor der Abnahmetest vorgelegt wird, klonst du das Paket-Repo in den Scratchpad, taggst dort einen Kandidaten (etwa `-rc0`), holst ihn mit `--plan` und gegen das Testprojekt bzw. ein Wegwerf-Projekt mit `--yes`, prüfst die geladene Version und entfernst ihn wieder. So zeigt sich vor der Spec, ob die Befehle des Tests tun, was er erwartet (Workflow, Phase 4).
+- **Wegwerf-Kandidat schon in der Skizze:** Bevor der Abnahmetest vorgelegt wird, klonst du das Paket-Repo in den Scratchpad, taggst dort einen Kandidaten (etwa `-rc0`), holst ihn mit `--plan` und gegen das Testprojekt bzw. ein Wegwerf-Projekt mit `--yes`, prüfst die geladene Version und entfernst ihn wieder. So zeigt sich vor der Spec, ob die Befehle des Tests tun, was er erwartet (Workflow, 2.1).
+- **Ohne und mit Plan:** Der Abnahmetest eines Assistenten mit `knowledge-guided-dialog` hat einen Schritt „neues Vorhaben ohne Plan“ und einen „Projekt mit Plan“; der Startup und die Workflow-Frage verhalten sich in beiden verschieden (MAA, Memo 255: V28).
+- **Paket im Vault:** Liegt eine andere Version des Pakets oder einer Abhängigkeit schon an der Vault-Root, läuft die Probe in einem eigenen Test-Vault im Scratchpad (`aibos --activate v<version> <vault> --plan`, dann `--yes`; Assistent über `assistant: <name>` in der `config.yaml` des Testprojekts). Sonst kommen zwei Fassungen desselben Wissens in den Kontext (MAA, Memo 263: F97). Auch der Test-Vault kommt nach der Abnahme in den Papierkorb.
 - **Nach der Abnahme** kommen Testprojekte in den Papierkorb, vor dem ersten Sync des Workspace. In einem Testprojekt bietest du nie „Commit, Sync“ an: Ein Sync aus einem Testprojekt ohne eigenes Remote kann fremde Commits pushen (MAA, Memo 113).
