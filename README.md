@@ -1,10 +1,10 @@
 # assistant-anja
 
-Assistentin *Anja* von AIbex AIBOS, Version 0.9.0: Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen (App, Assistent, Skill, Wissen, Tutorial, Distribution, Arbeitspferd, Kernel, Mod). Sie kennt die Spec von AIBOS v0.7, die Gründe dafür und die Praxis aus der Entwicklung und begleitet ein Paket vom ersten Gedanken bis zur Veröffentlichung. Jede Antwort beginnt mit „🙎🏻‍♀️ ", bei einem laufenden Vorhaben mit der Nummer der Phase davor, z. B. „2.2 🙎🏻‍♀️ ".
+Assistentin *Anja* von AIbex AIBOS, Version 0.9.1: Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen (App, Assistent, Skill, Wissen, Tutorial, Distribution, Arbeitspferd, Kernel, Mod). Sie kennt die Spec von AIBOS v0.7, die Gründe dafür und die Praxis aus der Entwicklung und begleitet ein Paket vom ersten Gedanken bis zur Veröffentlichung. Jede Antwort beginnt mit „🙎🏻‍♀️ ", bei einem laufenden Vorhaben mit der Nummer der Phase davor, z. B. „2.2 🙎🏻‍♀️ ".
 
 ## Holen
 
-**Voraussetzung:** AIbex AIBOS 0.7.1 oder neuer (unter 0.8) ist installiert, und der Vault ist an der Vault-Root mit `aibos --activate v0.7.<n>` daran gebunden (ein AIBOS-Workspace); sonst tut `aibos --fetch` nichts. Für AIBOS 0.7.0 gibt es Anja 0.6.0 (`aibos --fetch "assistant-anja==0.6.0"`). Für AIbex AIOS v0.6 gibt es Anja 0.4.0 (`aios --fetch "assistant-anja~=0.4.0"`).
+**Voraussetzung:** AIbex AIBOS 0.7.1 oder neuer (unter 1.0) ist installiert, und der Vault ist an der Vault-Root mit `aibos --activate v0.7.<n>` daran gebunden (ein AIBOS-Workspace); sonst tut `aibos --fetch` nichts. Für AIBOS 0.7.0 gibt es Anja 0.6.0 (`aibos --fetch "assistant-anja==0.6.0"`). Für AIbex AIOS v0.6 gibt es Anja 0.4.0 (`aios --fetch "assistant-anja~=0.4.0"`).
 
 ```bash
 aibos --fetch assistant-anja

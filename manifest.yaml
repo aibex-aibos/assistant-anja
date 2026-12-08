@@ -1,9 +1,9 @@
 name: assistant-anja
-version: 0.9.0
+version: 0.9.1
 type: assistant
 description: Assistentin Anja, Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen
 requires:
-  aibos: ">=0.7.1,<0.8"
+  aibos: ">=0.7.1,<1.0"
 depends:
   skill-cleanup: ">=0.2.0,<0.3"
   skill-improve: "~=0.2.0"
