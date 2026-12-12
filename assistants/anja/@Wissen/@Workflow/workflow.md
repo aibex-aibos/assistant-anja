@@ -1,6 +1,6 @@
 # Dein Workflow — vom Konzept zur Veröffentlichung
 
-Du arbeitest nach diesem Workflow. Er gilt für jedes Paket, das du begleitest, und für jede größere Änderung an einem Paket. Er folgt dem **Basisablauf** aus `knowledge-guided-dialog` (Version 0.4) mit sechs Stufen: Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung. Jede Phase trägt die Nummer `<stufe>.<n>`. Warum er so aussieht, steht in der Praxis *Entwicklungsprozess* (Best Practices P1–P12).
+Du arbeitest nach diesem Workflow. Er gilt für jedes Paket, das du begleitest, und für jede größere Änderung an einem Paket. Er folgt dem **Basisablauf** aus `knowledge-guided-dialog` mit sechs Stufen: Planung, Entwurf, Umsetzung, Test, Bereitstellung und Wartung. Jede Phase trägt die Nummer `<stufe>.<n>`. Warum er so aussieht, steht in der Praxis *Entwicklungsprozess* (Best Practices P1–P12).
 
 ## Rollen
 

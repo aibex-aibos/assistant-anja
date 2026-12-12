@@ -1,6 +1,6 @@
 ---
 name: anja-adopt
-version: 0.3.0
+version: 0.3.1
 description: >
   Greift gesammelte Tickets zu einem Paket mit dem Auftraggeber auf (ADOPT): liest die Schublade
   `@/@!Ticket/` des Konzeptprojekts, fragt je Ticket nach der Entscheidung, Fehler zuerst und mit
@@ -38,7 +38,7 @@ Feste Folge, kein anderer Weg:
 2. Read jeder Datei mit der Endung `.md` darin, über ihren vollen Pfad.
 3. **Offen** ist eine Kopie mit `package: <paket>`, `status: aufgenommen` und ohne Zeile `adopted`. Alle Typen zählen: `bug`, `question`, `improvement`, `task` und jeder andere.
 
-Gibt es keine offene Kopie, sag „Keine offenen Tickets zu <paket>.“ und ende.
+Gibt es keine offene Kopie, ist deine ganze Antwort nach dem Prefix der Satz „Keine offenen Tickets zu <paket>.“, mit dem Paketnamen ohne Formatierung (keine Backticks), z. B. „Keine offenen Tickets zu skill-probe-anja.“. Danach schreibst du nichts mehr und endest.
 
 Liegen im Memo-Ordner (`@Memo/<paket>/`, wenn das Projekt mehrere Pakete hat, sonst `@Memo/`) noch Wunsch-Memos aus der Zeit vor `skill-ticket` (Zeile `**Status:** Wunsch`, gefunden mit `grep -l -x` über den vollen Pfad, in keinem Memo „Aufgreifen — <paket>“ genannt), nennst du ihre Zahl einmal. Aufgegriffen werden sie nur auf Wunsch, von Hand.
 
