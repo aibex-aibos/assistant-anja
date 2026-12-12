@@ -8,7 +8,7 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 2 | Workflow (Spec 03) | ☑ | `workflow.md`: KRG 0.4; 1.4 Fragen einzeln bis zum Memo; 2.1 Testprojekt im Test-Vault, interaktiv nach der Installation, drei bzw. zwei Läufe, *Skript vor Prosa*, *Fester Satz*, Ausgangslage ausgeführt; 3.2 Oberfläche, Kernel, Nachtrag; 4.1 Bestandslauf mit Kandidaten zuerst, Auswahlwerkzeug headless; 4.2 je Runde ein Kandidat; 4.3 Teilläufe; 5.1 Probe gegen den Hub, `erledigt`, Test-Vault abmelden; 6.2 Schublade und Aufgreifen je Typ |
 | 3 | Leitfaden und Inhalt (Spec 01, 02) | ☑ | `leitfaden.md`: Spec v0.8; Begriffe Ticket mit vier Typen, Schublade, Absetzen, Probebetrieb, Sammeln, Aufgreifen; Manifest `">=0.8,<1.0"`; `inhalt.md` ohne `rule-collect.md`, Vorlage mit `skill-ticket` |
 | 4 | Praxis (Spec 02) | ☐ | |
-| 5 | Private Skills (Spec 04) | ☐ | |
+| 5 | Private Skills (Spec 04) | ☑ | `anja-anlegen` 0.8.0 und `anja-pruefen` 0.9.0 mit M2 `">=0.8,<1.0"`; `anja-veroeffentlichen` 0.7.0 mit Begleitpaketen aus dem Hub und Schritt 9 `erledigt`; `anja-adopt` 0.3.0 neu: Schublade mit fester Folge, Reihenfolge und Optionen je Typ, feste Sätze |
 | 6 | Manifest und README (Spec 01) | ☐ | |
 | 7 | Prüfen | ☐ | |
 | 8 | Kandidat `v0.10.0-rc1` | ☐ | |

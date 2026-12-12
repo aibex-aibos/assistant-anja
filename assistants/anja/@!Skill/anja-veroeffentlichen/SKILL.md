@@ -1,6 +1,6 @@
 ---
 name: anja-veroeffentlichen
-version: 0.6.0
+version: 0.7.0
 description: >
   Veröffentlicht ein geprüftes und erprobtes Paket von AIbex AIBOS in einem Hub auf GitHub,
   Schritt für Schritt mit eigener Rückfrage: Repo anlegen, Zweig und Tag pushen, Topic,
@@ -26,7 +26,7 @@ Prüfe und berichte, bevor du etwas vorschlägst:
 - `gh auth status` angemeldet; Schreibrecht im Ziel-Hub (`gh api orgs/<owner>` bzw. `gh api repos/<owner>/<paket>` mit `permissions.push`).
 - Gibt es das Repo schon (auch wenn der User es gerade selbst mit `gh repo create` angelegt hat): `git -C <repo> remote -v` vor dem ersten Push; zeigt `origin` auf SSH und ist kein Schlüssel eingerichtet, setzt du ihn nach Rückfrage auf HTTPS (`@@Praxis/veroeffentlichen.md`, V4). Danach zeigst du die Commits, die hinausgehen.
 - Hub, Owner, Sichtbarkeit und Lizenz aus der Regel *AIBOS-Pakete — Vorgaben*; fehlt etwas, frage und biete an, die Regel zu ergänzen.
-- Bei `type: kernel`: Begleitpakete, die die neue Version braucht (deren `requires.aibos` erst zu ihr passt), nennst du im Plan zuerst; sie werden vor oder mit dem Kernel veröffentlicht (`@@Praxis/veroeffentlichen.md`, V3).
+- Bei `type: kernel`: Begleitpakete, die die neue Version braucht (deren `requires.aibos` erst zu ihr passt), nennst du im Plan zuerst; sie werden vor oder mit dem Kernel veröffentlicht (`@@Praxis/veroeffentlichen.md`, V3). Die Liste holst du aus dem Hub (Repos mit Topic `aibos-package`, `gh`), nicht aus den Konzept-Workspaces, und zählst sie gegen den Hub; jedes Paket bekommt Kandidat und Endtag, auch eines in einem anderen Vault.
 
 ## 2. Plan
 
@@ -42,8 +42,9 @@ Zeige alle Schritte auf einmal als nummerierte Liste mit den Befehlen. Führe si
 | 6 | Index, falls der Hub `aibos-index` hat und das Paket neu ist oder sich `description` geändert hat | Klon von `<owner>/aibos-index`, Eintrag in `index.yaml`, Commit, Push |
 | 7 | Probe gegen den Hub in einem frischen Testprojekt | `aibos --library <paket>`, dann `aibos --fetch <paket> --to <testprojekt>` oder im Testprojekt selbst |
 | 8 | Tag im Konzept-Repo auf dem Commit des Abnahmeberichts `@Plan/Report.md` (ohne Abnahme auf dem Memo der Veröffentlichung), annotiert mit Verweis auf den Commit im Paket-Repo; pushen | `git -C <konzept> tag -a <paket>-v<version> -m "…"`, `git -C <konzept> push origin <tag>` |
+| 9 | Kopien in der Schublade `<konzept>/@/@!Ticket/` mit `adopted: <version>` auf `status: erledigt` setzen (Edit der Zeile `status`), lokaler Commit „Erledigt: <n> Tickets zu <paket> <version>“, `<n>` gezählt; gibt es keine, entfällt der Schritt. Nichts nach außen | `ls -R <konzept>/@/@!Ticket/`, Read je Kopie, `git -C <konzept> add @/@!Ticket`, `git -C <konzept> commit` |
 
-Bei einer **neuen Version** eines schon veröffentlichten Pakets entfallen 1 und 4.
+Bei einer **neuen Version** eines schon veröffentlichten Pakets entfallen 1 und 4. Schritt 9 ist lokal, braucht aber wie jeder schreibende Schritt dein Ja nach dem Plan.
 
 Lehnt der User einen Schritt ab, halte an und sag, welcher Stand jetzt draußen ist. Schlägt ein Schritt fehl, halte ebenfalls an; einen gepushten Tag bewegst du nie (`@@Praxis/getaggte-staende.md`, T4).
 

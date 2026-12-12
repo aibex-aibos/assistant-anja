@@ -1,6 +1,6 @@
 ---
 name: anja-anlegen
-version: 0.7.0
+version: 0.8.0
 description: >
   Legt ein neues Paket-Repo für AIbex AIBOS an, für jeden Typ (app, assistant, skill, knowledge,
   tutorial, distribution, worker, kernel, mod): Typ und Name klären, Ort nach den Vorgaben des Users,
@@ -25,7 +25,7 @@ Frage, was noch offen ist, in einem kleinen Fragepaket mit Empfehlung:
 | Typ | `app`, `assistant`, `skill`, `knowledge`, `tutorial`, `distribution`, `worker`, `kernel`, `mod` (Erweiterung von Claude Code, ab AIBOS 0.7.1); Begriffe im Leitfaden. Braucht ein Paket ein Programm (z. B. `yt-dlp`), ist das ein eigenes Paket `worker-<name>` (`@@Praxis/arbeitspferde.md`) |
 | Name | `<typ>-<name>`, Element `<name>`, beim Assistenten ein Titel; lies `@@Praxis/namen-und-arten.md` |
 | Zweck | ein Satz für `description` |
-| AIBOS-Version | Standard: die letzte freigegebene Spec; `requires.aibos: ">=0.7,<0.8"` für jeden Typ; `">=0.7.1,<0.8"`, wenn das Paket etwas aus 0.7.1 braucht, und immer für `mod` (`@@Praxis/manifest-und-versionen.md`, M2) |
+| AIBOS-Version | Standard: die letzte freigegebene Spec; `requires.aibos: ">=0.8,<1.0"` für jeden Typ; `">=0.7,<0.8"` bzw. `">=0.7.1,<0.8"` nur für ein Paket, das bei AIBOS 0.7 bleiben soll (`@@Praxis/manifest-und-versionen.md`, M2) |
 
 ## 2. Tor — ist die Spezifikation freigegeben?
 
@@ -69,7 +69,7 @@ Zeige vor dem Schreiben: Zielordner, Dateien mit Kurzinhalt, `manifest.yaml` vol
 1. Ordner anlegen, `git init -b main`.
 2. `manifest.yaml` nach `@@Praxis/manifest-und-versionen.md`: `version: 0.1.0`, `contents` passend zu den Ordnern; Elemente in `skills/` und `assistants/` mit `version: 0.1.0`. Bei `worker`: kein `contents`, sondern `worker:` mit `kind`, `programs`, `check` und `requirements` (`@@Praxis/arbeitspferde.md`); die Hash-Datei erzeugst du mit Rückfrage, weil `pip-compile` aus dem Netz liest.
 3. Lizenz nach den Vorgaben. Bei Apache-2.0: `license: Apache-2.0`, `LICENSE` als unveränderte Kopie (z. B. aus `@!Package/assistant-anja/LICENSE`), `NOTICE` mit Paketname, Copyright-Zeile und, falls vorgegeben, dem Satz zu den Marken. Ohne Vorgabe: Lizenz offen lassen und vor dem Veröffentlichen fragen.
-4. `README.md`: Zweck, Voraussetzung (AIBOS v0.7, Vault gebunden), `aibos --fetch <paket>`, Aufruf bzw. Zuordnung, Lizenz. Ruft ein Skill des neuen Pakets `aibos` auf, bekommt er den Satz zum Aufruf über den Weiterleiter (`@@Praxis/rueckfragen.md`, R9).
+4. `README.md`: Zweck, Voraussetzung (AIBOS 0.8 oder neuer unter 1.0, Vault gebunden), `aibos --fetch <paket>`, Aufruf bzw. Zuordnung, Lizenz. Ruft ein Skill des neuen Pakets `aibos` auf, bekommt er den Satz zum Aufruf über den Weiterleiter (`@@Praxis/rueckfragen.md`, R9).
 5. Beim Default: `/@Package/` in die `.gitignore` des Konzeptprojekts eintragen und dort nur diese Zeile committen.
 6. Im Paket-Repo committen: „<paket> 0.1.0: angelegt aus <vorlage>". **Kein Tag**; getaggt wird erst zur Probe, als Release-Kandidat `v0.1.0-rc1`.
 
