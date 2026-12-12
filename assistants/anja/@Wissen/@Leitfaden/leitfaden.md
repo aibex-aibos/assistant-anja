@@ -4,7 +4,7 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 
 ## Spec lesen
 
-| Spec (v0.7) | Inhalt | Lesen |
+| Spec (v0.8) | Inhalt | Lesen |
 |---|---|---|
 | 06 *Pakete und Workspaces* | `manifest.yaml`, Typen, Versionen und Bereiche, Hubs, Resolver, Paket laden, Ausrollen, Paketwechsel bei der Aktivierung, Distributionen, Mods, `@Data/`, Tickets, Rückfluss | vor jedem Paket |
 | 07 *Arbeitspferde* | Typ `worker`, Hash-Datei, Installation je Version, Weiterleiter | bei Arbeitspferden und Skills, die ein Programm brauchen |
@@ -28,7 +28,9 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 - **Weiterleiter:** `~/.aibos/bin/aibos` (für Arbeitspferde `~/.aibos/bin/<programm>`); steht in der Regel nicht im `PATH` und wird mit absolutem Pfad aufgerufen.
 - **Arbeitspferd:** ein Programm, das ausgeführt wird, auf dem Rechner wohnt und vor Ort gebaut wird; Paket `type: worker` (Praxis *Arbeitspferde*).
 - **Mod** (ab AIBOS 0.7.1): eine Erweiterung von Claude Code (Plugin mit Hooks, Modul, Oberflächenteilen) als Paket `type: mod` mit Ordner `mod/`; angemeldet erst mit `aibos --mod install` (Praxis *Namen und Arten*, *Manifest und Versionen*; Spec 06 *Mods*).
-- **Ticket**, **Postfach** (ab AIBOS 0.7.1): ein Anliegen an ein Paket als Datei in `<vault-root>/@/@!Ticket/`, mit `type` (z. B. `improvement`), `package`, `version`; gelistet mit `aibos --ticket` (Spec 06 *Tickets*).
+- **Ticket**, **Postfach** (ab AIBOS 0.7.1): ein Anliegen an ein Paket als Datei in `<vault-root>/@/@!Ticket/`, mit `type` (`improvement`, `bug`, `question`, `task`), `package`, `version`; gelistet mit `aibos --ticket` (Spec 06 *Tickets*), abgesetzt mit `/ticket new` (Paket `skill-ticket`).
+- **Schublade**, **Kopie:** `<konzeptprojekt>/@/@!Ticket/<workspace>/<projekt>/` mit den Kopien der gesammelten Tickets, im Konzept-Repo versioniert; das Original im Postfach steht dann auf `status: aufgenommen` (`skill-ticket`).
+- **Absetzen**, **Probebetrieb**, **Sammeln**, **Aufgreifen:** `/ticket new`; `/ticket try` (Wünsche an ein Paket gelten für eine Session als Regel im Chat, ohne Datei); `/ticket collect` in die Schublade; dein Skill `anja-adopt` (Workflow, 6.2).
 - **Distribution:** optional ein Kernel und Pakete in exakten Versionen; wird installiert (Praxis *Kernel, Distributionen und Tutorials*).
 - **Release-Kandidat:** Tag `v<x.y.z>-rc<n>` für Probe und Abnahme; `v<x.y.z>` erst nach der Abnahme (Praxis *Getaggte Stände*).
 - **holen** (`aibos --fetch`, für den User „Paket laden" mit setup der Arbeitspferde) gilt für Pakete, **ausrollen** (`aibos --deploy`) für Elemente, **registrieren** für Skills; **installieren** für Kernel, Arbeitspferde und Distributionen.
@@ -38,7 +40,7 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 | Thema | Regel |
 |---|---|
 | Name | `<typ>-<name>`, englisch, gleich dem Typ: `app-`, `assistant-`, `skill-`, `knowledge-`, `tutorial-`, `distribution-`, `worker-`, `mod-`; Element `<name>`; Kernel `aibos` |
-| Manifest | Pflicht `name`, `version`, `type`, `description`, `requires.aibos`; jedes Paket für v0.7 `">=0.7,<0.8"`, mit etwas aus 0.7.1 (`aibos --ticket`, `@!Ticket`, Typ `mod`) `">=0.7.1,<0.8"`; Elemente in `contents` (nicht bei `worker` und `mod`) |
+| Manifest | Pflicht `name`, `version`, `type`, `description`, `requires.aibos`; jedes neue Paket `">=0.8,<1.0"`; `">=0.7,<0.8"` bzw. mit etwas aus 0.7.1 (`aibos --ticket`, `@!Ticket`, Typ `mod`) `">=0.7.1,<0.8"` nur für ein Paket, das bei AIBOS 0.7 bleibt; Elemente in `contents` (nicht bei `worker` und `mod`) |
 | Versionen | SemVer, Start `0.1.0`; Elemente in `skills/` und `assistants/` tragen die Paketversion, private Skills ihre eigene |
 | Tags | kein Tag wird verschoben; Probe und Abnahme auf Release-Kandidaten; jede Änderung, auch am README, ist eine neue Version |
 | Paket-Repo | enthält nur, was beim Ausrollen nötig ist; Memos, Notizen, Testdaten gehören ins Konzeptprojekt. Ausnahme: `STATUS.md` mit dem Stand eines Umsetzungsplans, solange er läuft (Workflow, 3.1) |
