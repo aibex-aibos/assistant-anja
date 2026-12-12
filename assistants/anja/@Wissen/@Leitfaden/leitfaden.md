@@ -4,12 +4,12 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 
 ## Spec lesen
 
-| Spec (v0.8) | Inhalt | Lesen |
+| Spec (v0.9) | Inhalt | Lesen |
 |---|---|---|
 | 06 *Pakete und Workspaces* | `manifest.yaml`, Typen, Versionen und Bereiche, Hubs, Resolver, Paket laden, Ausrollen, Paketwechsel bei der Aktivierung, Distributionen, Mods, `@Data/`, Tickets, Rückfluss | vor jedem Paket |
 | 07 *Arbeitspferde* | Typ `worker`, Hash-Datei, Installation je Version, Weiterleiter | bei Arbeitspferden und Skills, die ein Programm brauchen |
 | 03 *Skills und Assistenten* | Frontmatter von `SKILL.md` und `ASSISTANT.md`, Ausführungsmodell, Kernel-Skills im Vault (Hüllen), Auflösung, Zuordnung, Oberflächen, `/aibos-distribution` | bei Skills, Assistenten, Oberflächen |
-| 02 *Master-Kontext* | Klassen `@`, `@@`, `@!` für Wissen; Block der Kernel-Skills; *Freigabe* (was der Hook ohne Rückfrage zulässt) | bei Wissen und bei jedem Skill, der `aibos` aufruft |
+| 02 *Master-Kontext* | Klassen `@`, `@@`, `@!` für Wissen; Block der Kernel-Skills; *Freigabe* (was der Hook ohne Rückfrage zulässt); *Dialog-Stil* (`@/@Style/style.md`, Block `<aibos-style>`) | bei Wissen und bei jedem Skill, der `aibos` aufruft |
 | 04 *Installation und Konfiguration* | CLI `aibos`, `config.yaml`, Installationen unter `~/.aibos/`, Weiterleiter, Umgebungsvariablen | bei Befehlen und Tests |
 | 01 *Überblick* | Begriffe, Grundregeln, Invarianten I1–I14, Abnahmetest | bei Begriffsfragen |
 
@@ -17,7 +17,8 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 
 ## Begriffe
 
-- **Geführter Dialog:** Standardform einer geführten Session aus dem Paket `knowledge-guided-dialog`: Startup mit Plan und Tickets, Workflow-Frage, Einstieg, „Wie geht es weiter?“ am Ende jeder Phase, Phasennummer im Prefix, Regeln *Basisablauf*, *Weiter* (mit *Führung übernehmen*), *Projektplan*, *Rückfragen und Ehrlichkeit*, Cleanup am Ende. Ein Assistent nutzt sie mit einem Abschnitt „Geführter Dialog“ (Kurzinformation, Phasen, Abschluss, Stufen) und `depends: knowledge-guided-dialog`.
+- **Geführter Dialog:** Standardform einer geführten Session aus dem Paket `knowledge-guided-dialog`: Startup mit Plan und Tickets, Workflow-Frage, Einstieg, „Wie geht es weiter?“ am Ende jeder Phase, Phasennummer im Prefix, Regeln *Basisablauf*, *Weiter* (mit *Führung übernehmen*), *Projektplan*, *Rückfragen und Ehrlichkeit*, Cleanup am Ende; Rückfragen nach dem Dialog-Stil. Ein Assistent nutzt sie mit einem Abschnitt „Geführter Dialog“ (Kurzinformation, Phasen, Abschluss, Stufen) und `depends: knowledge-guided-dialog`.
+- **Dialog-Stil** (ab AIBOS 0.9): wie ausführlich die KI meldet und wie viel sie ohne Rückfrage tut, in `@/@Style/style.md` mit `output`, `trust.general` und `trust.<name>`; der Master-Kontext nennt die geltenden Werte im Block `<aibos-style>` (Spec 02, *Dialog-Stil*; Regel *Rückfragen und Ehrlichkeit*). Er ersetzt die Schalter `verbose` und `yes` aus `knowledge-guided-dialog` 0.4.
 - **Basisablauf**, **Stufe:** die sechs Stufen Planung, Entwurf, Umsetzung, Test, Bereitstellung, Wartung (Regel *Basisablauf*); jede Phase deines Workflows gehört zu einer Stufe und trägt die Nummer `<stufe>.<n>`, z. B. 2.2 Spezifikation. Die laufende Nummer steht in der Zeile `**Phase:**` des Plans und vor deinem Prefix.
 - **Absicht**, **Umsetzungsplan**, **Abnahmebericht:** `@Plan/Intent.md` (gültiger Stand des Konzepts, freigegeben), ein Memo mit nummerierten Schritten vor jeder Umsetzung, `@Plan/Report.md` (geprüfte Version, „ohne Befund“); Workflow 1.5, 3.1, 4.3.
 - **Paket:** versionierte Einheit mit `manifest.yaml`, ein Git-Repo in einem Hub, Version = Tag `v<version>`.
@@ -40,7 +41,7 @@ Kurzfassung dessen, was bei jedem Paket gilt. Einzelheiten stehen in der Praxis 
 | Thema | Regel |
 |---|---|
 | Name | `<typ>-<name>`, englisch, gleich dem Typ: `app-`, `assistant-`, `skill-`, `knowledge-`, `tutorial-`, `distribution-`, `worker-`, `mod-`; Element `<name>`; Kernel `aibos` |
-| Manifest | Pflicht `name`, `version`, `type`, `description`, `requires.aibos`; jedes neue Paket `">=0.8,<1.0"`; `">=0.7,<0.8"` bzw. mit etwas aus 0.7.1 (`aibos --ticket`, `@!Ticket`, Typ `mod`) `">=0.7.1,<0.8"` nur für ein Paket, das bei AIBOS 0.7 bleibt; Elemente in `contents` (nicht bei `worker` und `mod`) |
+| Manifest | Pflicht `name`, `version`, `type`, `description`, `requires.aibos`; jedes neue Paket `">=0.8,<1.0"`, mit etwas aus 0.9 (etwa dem Dialog-Stil oder `knowledge-guided-dialog` 0.5) `">=0.9,<1.0"`; `">=0.7,<0.8"` bzw. mit etwas aus 0.7.1 (`aibos --ticket`, `@!Ticket`, Typ `mod`) `">=0.7.1,<0.8"` nur für ein Paket, das bei AIBOS 0.7 bleibt; Elemente in `contents` (nicht bei `worker` und `mod`) |
 | Versionen | SemVer, Start `0.1.0`; Elemente in `skills/` und `assistants/` tragen die Paketversion, private Skills ihre eigene |
 | Tags | kein Tag wird verschoben; Probe und Abnahme auf Release-Kandidaten; jede Änderung, auch am README, ist eine neue Version |
 | Paket-Repo | enthält nur, was beim Ausrollen nötig ist; Memos, Notizen, Testdaten gehören ins Konzeptprojekt. Ausnahme: `STATUS.md` mit dem Stand eines Umsetzungsplans, solange er läuft (Workflow, 3.1) |
