@@ -14,3 +14,4 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 8 | Kandidat `v0.10.0-rc1` | ☑ | eigener Commit mit `version: 0.10.0-rc1`, annotierter Tag lokal; `skill-ticket` 0.2.0 und `knowledge-guided-dialog` 0.4.0 im Hub |
 | 9 | Kandidat `v0.10.0-rc2` (4.2) | ☑ | B87: fester Satz zum Commit nach dem Sammeln (`261e79a`); B85, B86, B88 ohne Änderung am Paket |
 | 10 | Kandidat `v0.10.0-rc3` (4.2) | ☑ | `requires.aibos: ">=0.9,<1.0"`, `knowledge-guided-dialog ~=0.5.0`; README und Leitfaden auf AIBOS 0.9 mit Dialog-Stil; M2 mit 0.9; B89 Plan vor der ersten Antwort, B90 Schluss nach dem festen Satz und Testprojekt-Regel, B91 Reihenfolge beim Sammeln (`38d8843`) |
+| 11 | Kandidat `v0.10.0-rc4` (4.2) | ☑ | B92 Plan mit `**Phase:** 1.1 Einstieg`, B93 fester Satz als ganze Antwort (`anja-adopt` 0.3.1), B94 Sammeln und Aufgreifen ohne Workflow-Frage, B95 Workflow ohne KRG-Version (`a06a3b4`) |
