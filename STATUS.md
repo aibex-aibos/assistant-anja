@@ -4,7 +4,7 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 
 | # | Schritt | Stand | Ergebnis |
 |---|---|---|---|
-| 1 | Rollentext (Spec 02) | ☐ | |
+| 1 | Rollentext (Spec 02) | ☑ | `ASSISTANT.md` 0.10.0: *Deine Verbesserung* mit `ticket` (Absetzen, Probebetrieb `/ticket try`, Coach mit `/ticket collect` und `anja-adopt`), ohne `improve` und Sammelregel; Fragen einer Gruppe einzeln bis zum Memo (Wunsch 293) |
 | 2 | Workflow (Spec 03) | ☐ | |
 | 3 | Leitfaden und Inhalt (Spec 01, 02) | ☐ | |
 | 4 | Praxis (Spec 02) | ☐ | |
