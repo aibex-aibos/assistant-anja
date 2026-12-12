@@ -4,7 +4,7 @@ Assistentin *Anja* von AIbex AIBOS, Version 0.10.0: Spezialistin für die Entwic
 
 ## Holen
 
-**Voraussetzung:** AIbex AIBOS 0.8 oder neuer (unter 1.0) ist installiert, und der Vault ist an der Vault-Root mit `aibos --activate v0.8.<n>` daran gebunden (ein AIBOS-Workspace); sonst tut `aibos --fetch` nichts. Für AIBOS 0.7.1 bis 0.7.x gibt es Anja 0.9.0 (`aibos --fetch "assistant-anja==0.9.0"`), für AIBOS 0.7.0 Anja 0.6.0 (`aibos --fetch "assistant-anja==0.6.0"`). Für AIbex AIOS v0.6 gibt es Anja 0.4.0 (`aios --fetch "assistant-anja~=0.4.0"`).
+**Voraussetzung:** AIbex AIBOS 0.8 oder neuer (unter 1.0) ist installiert, und der Vault ist an der Vault-Root mit `aibos --activate v0.8.<n>` daran gebunden (ein AIBOS-Workspace); sonst tut `aibos --fetch` nichts. Für AIBOS 0.7.1 bis 0.7.x gibt es Anja 0.9 (`aibos --fetch "assistant-anja~=0.9.0"`), für AIBOS 0.7.0 Anja 0.6.0 (`aibos --fetch "assistant-anja==0.6.0"`). Für AIbex AIOS v0.6 gibt es Anja 0.4.0 (`aios --fetch "assistant-anja~=0.4.0"`).
 
 ```bash
 aibos --fetch assistant-anja
