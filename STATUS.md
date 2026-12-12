@@ -17,3 +17,4 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 11 | Kandidat `v0.10.0-rc4` (4.2) | ☑ | B92 Plan mit `**Phase:** 1.1 Einstieg`, B93 fester Satz als ganze Antwort (`anja-adopt` 0.3.1), B94 Sammeln und Aufgreifen ohne Workflow-Frage, B95 Workflow ohne KRG-Version (`a06a3b4`) |
 | 12 | Kandidat `v0.10.0-rc5` (4.2) | ☑ | B96 Workflow-Frage nach eben angelegtem Plan (`3fd35a0`) |
 | 13 | Kandidat `v0.10.0-rc6` (4.2) | ☑ | B97 Plan nur bei neuem Vorhaben, nicht beim Probebetrieb, Sammeln, Aufgreifen (`caf76cd`) |
+| 14 | Kandidat `v0.10.0-rc7` (4.3) | ☑ | B98 README und Praxis auf KRG 0.5 (`c2cb2e9`) |
