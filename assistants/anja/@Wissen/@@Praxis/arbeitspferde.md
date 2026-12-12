@@ -21,7 +21,7 @@ Ein Programm ist genau dann ein Arbeitspferd, wenn es **ausgeführt** wird (K1),
 | W9 | Fehlt das Programm (Exit 127 des Weiterleiters), meldet der Skill „Paket nicht vollständig geladen" und nennt höchstens `aibos --fetch`; **keine Installationsanweisung im Chat**, nie ein setup aus dem Skill (I10) | — |
 | W10 | Arbeitspferde, die einander brauchen, nennen sich in `depends`; der Weiterleiter stellt `~/.aibos/bin` vorn in den `PATH`, so finden sie einander | `worker-yt-dlp` → `depends: worker-deno` |
 | W11 | Daten eines Arbeitspferds legt das **nutzende** Paket unter seinem `@Data/` ab, nicht unter `@Data/worker-…/` (K7) | Datenbank einer App unter `@Data/app-notizen/` |
-| W12 | Arbeitspferde für v0.7 `requires.aibos: ">=0.7,<0.8"` wie jedes Paket (Praxis *Manifest und Versionen*, M2); unter v0.4 gibt es keinen Typ `worker` | `worker-yt-dlp` 0.2.0: `">=0.7,<0.8"` |
+| W12 | Arbeitspferde für AIBOS 0.8 `requires.aibos: ">=0.8,<1.0"` wie jedes neue Paket (Praxis *Manifest und Versionen*, M2); `">=0.7,<0.8"` nur für einen Stand, der bei AIBOS 0.7 bleibt; unter v0.4 gibt es keinen Typ `worker` | neues Arbeitspferd: `">=0.8,<1.0"`; `worker-yt-dlp` 0.2.0 (Beispiel unten) ist ein Stand für 0.7: `">=0.7,<0.8"` |
 
 ## Was AIBOS damit tut
 
@@ -34,6 +34,8 @@ Ein Programm ist genau dann ein Arbeitspferd, wenn es **ausgeführt** wird (K1),
 - In v0.7 nicht: Dienste (`start`, `stop`), `kind: binary` (z. B. `ffmpeg`).
 
 ## Beispiel — `worker-yt-dlp`
+
+Der Stand 0.2.0 ist für AIBOS 0.7 gebaut; ein neues Arbeitspferd trägt `aibos: ">=0.8,<1.0"` (W12).
 
 ```yaml
 name: worker-yt-dlp

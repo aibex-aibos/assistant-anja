@@ -32,6 +32,8 @@ depends:
   assistant-anja: "==0.5.0"
 ```
 
+Das Beispiel ist ein Stand für AIBOS 0.7. Eine Distribution für AIBOS 0.8 trägt `requires.aibos: ">=0.8,<1.0"` (Praxis *Manifest und Versionen*, M2) und nennt in `kernel:` eine Version 0.8.
+
 | # | Regel |
 |---|---|
 | D1 | Kein `contents`; alles steht in `depends`, Abhängigkeiten der Pakete (z. B. `worker-yt-dlp`) holt der Resolver |

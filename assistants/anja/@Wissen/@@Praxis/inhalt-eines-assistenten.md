@@ -1,6 +1,6 @@
 # Praxis — Inhalt eines Assistenten
 
-Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Assistenten*, *Auflösung*; 02 *Klassen*, *Assistent der Session*. AA-AIbex-AIOS, V0.4, Memos 27, 70. Pakete `assistant-gaertner`, `assistant-astronom` 0.3.1. MAA-Anja-AIOS-Expert, Memos 113, 124, 255 (V27), 260 (Stufen); Spec 05 von Anja (Selbstverbesserung). MAS-Sandra-SDLC-Expert, Spec 04 *Rückfragen* (Q1–Q10).
+Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Assistenten*, *Auflösung*; 02 *Klassen*, *Assistent der Session*. AA-AIbex-AIOS, V0.4, Memos 27, 70. Pakete `assistant-gaertner`, `assistant-astronom` 0.3.1. MAA-Anja-AIOS-Expert, Memos 113, 124, 255 (V27), 260 (Stufen); Spec 05 von Anja (Selbstverbesserung); Specs 02–04 von `skill-ticket` 0.2; Spec 04 von `knowledge-guided-dialog` 0.4.0. MAS-Sandra-SDLC-Expert, Spec 04 *Rückfragen* (Q1–Q10).
 
 ## Aufbau im Paket
 
@@ -47,6 +47,8 @@ Der Rollentext spricht den Assistenten mit **Du** an. Bewährte Gliederung (V0.4
 
 **Verhalten in eine geladene Regel verlegen:** Wer Verhalten aus dem Rollentext in eine geladene Regel verlegt (etwa in `knowledge-guided-dialog`), prüft, ob dabei eine Reihenfolge oder ein Beispiel verloren geht, und testet genau diesen Ablauf zweimal headless (MAA, Memo 255: V27).
 
+**Eine Regel in eigenen Worten:** Übernimmt ein Assistent eine Regel aus `knowledge-guided-dialog` in eigenen Worten, nennt er ihre Ausnahmen mit oder verweist nur auf die Regel. Der Abnahmetest hat für jede Ausnahme einen Schritt.
+
 **Geführter Dialog:** Nutzt ein Assistent `knowledge-guided-dialog`, hat sein Workflow einen Abschnitt mit genau der Überschrift „Geführter Dialog“: Kurzinformation, Phasen, Abschluss und der Teil *Stufen* (je Stufe des Basisablaufs die Phasen und ihr Ort, auf Wunsch mit Nummern `<stufe>.<n>`). Mit Nummern beginnt jede Antwort bei laufendem Vorhaben mit der Phasennummer aus der Zeile `**Phase:**` des Plans vor dem Prefix (Regel *Geführter Dialog*). Vorbild ist Anjas Workflow.
 
 ## Wissen
@@ -88,14 +90,15 @@ Wie ein Assistent fragt, entscheidet in der Abnahme über die meisten Befunde: B
 
 ## Selbstverbesserung
 
-Ein Assistent braucht für seine Verbesserung keine eigenen Skills. Wünsche erfasst, erprobt und sammelt der Skill `improve` aus dem Paket `skill-improve` (Spec 05 von Anja, *Vorlage für andere Assistenten*; MAA, Memo 155, U6). Ein Assistent `<name>` bekommt:
+Ein Assistent braucht für seine Verbesserung keine eigenen Skills. Tickets (Wunsch, Fehler, Frage, Aufgabe) setzt, erprobt und sammelt der Skill `ticket` aus dem Paket `skill-ticket` (Spec 05 von Anja, *Vorlage für andere Assistenten*). Ein Assistent `<name>` bekommt:
 
 | Teil | Festlegung |
 |---|---|
-| Manifest | `requires.aibos: ">=0.7.1,<0.8"` und `depends: skill-improve: "~=0.2.0"` (die Version mit `@!Ticket`; MAA, Memo 192: F49) |
-| Geführter Dialog | `depends: knowledge-guided-dialog: "~=0.3.0"` und ein Abschnitt „Geführter Dialog“ (oben): Das Angebot zu Beginn kommt dann aus dem Startup der Regel, gezählt mit `aibos --ticket assistant-<name> --type improvement`; der Rollentext braucht keinen eigenen Satz mit der Zahl (MAA, Memo 261: V23) |
-| ohne Geführten Dialog | in der Einleitung des Rollentexts ein Absatz **Zu Beginn einer Session**: Wünsche mit `aibos --ticket assistant-<name> --type improvement` zählen, über den Weiterleiter als einzelner Befehl; bei 0 nichts sagen, sonst die Zahl nennen und `improve` gleich aufrufen; einmal je Session (MAA, Memos 165, 193). In der Einleitung, weil eine Regel nur in Skills oder in der Praxis in normalen Antworten nicht wirkt |
-| Sammelregel | `@@Praxis/rule-collect.md` im eigenen Wissen nur, wenn der Assistent selbst Pakete entwickelt und Coach sein soll; dazu ein Skill zum Aufgreifen wie Anjas `anja-adopt` |
-| nicht mehr | kein `<name>-improve`, kein `<name>-configure`, keine Inbox unter `@Data/` |
+| Manifest | `requires.aibos: ">=0.8,<1.0"` und `depends: skill-ticket: "~=0.2.0"` |
+| Geführter Dialog | `depends: knowledge-guided-dialog: "~=0.4.0"` und ein Abschnitt „Geführter Dialog“ (oben): Das Angebot zu Beginn kommt dann aus dem Startup der Regel, gezählt mit `aibos --ticket assistant-<name>` je Typ; der Probebetrieb kommt aus `ticket` (`/ticket try`, „Probebetrieb für <name>“). Der Rollentext braucht keinen eigenen Satz mit der Zahl |
+| ohne Geführten Dialog | in der Einleitung des Rollentexts ein Absatz **Zu Beginn einer Session** nach demselben Muster: Tickets mit `aibos --ticket assistant-<name>` zählen, über den Weiterleiter als einzelner Befehl; bei 0 nichts sagen, sonst die Zahl nennen und den Probebetrieb mit `ticket` anbieten; einmal je Session. In der Einleitung, weil eine Regel nur in Skills oder in der Praxis in normalen Antworten nicht wirkt |
+| Absetzen | Will jemand ein Ticket absetzen, ruft der Assistent `ticket` auf (`/ticket new`) und schreibt kein Ticket selbst |
+| Sammeln | nur, wenn der Assistent selbst Pakete entwickelt und Coach sein soll: Er sammelt mit `/ticket collect` in die Schublade `<konzeptprojekt>/@/@!Ticket/` und greift die Kopien dort auf. Ein eigener Skill dafür ist nicht nötig; die Statuswerte setzt er nach Spec 02 von `skill-ticket` von Hand (Anjas `anja-adopt` ist ein Beispiel, keine Pflicht) |
+| nicht mehr | keine eigenen Skills für Wünsche oder Einstellungen (etwa `<name>-configure`), keine eigene Regel zum Sammeln, keine Inbox unter `@Data/` |
 
-Ein Wunsch ändert den Assistenten nie von selbst: Im Probebetrieb (IMPROVED) gilt er nur für eine Session und ändert keine Datei; was dauerhaft gilt, entscheidet der Maintainer im Workflow.
+Ein Ticket ändert den Assistenten nie von selbst: Im Probebetrieb gelten die gewählten Wünsche nur für eine Session und ändern keine Datei; was dauerhaft gilt, entscheidet der Maintainer im Workflow.

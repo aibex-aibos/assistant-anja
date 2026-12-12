@@ -6,7 +6,7 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 06 *`manifest.yaml`*, *Version
 |---|---|---|
 | B1 | `depends` **sparsam**: nur Pakete, ohne die das Paket nicht läuft. Was nur gut zusammenpasst, bleibt unabhängig und findet sich über die Kette | Astronom und `knowledge-orion` ohne `depends` |
 | B2 | Bereiche mit `~=`: ab 1.0 `~=X.Y`, darunter `~=0.Y.Z` | `skill-memo: "~=6.0"` |
-| B3 | `aibos` gehört nach `requires`, nie nach `depends` | `requires: {aibos: ">=0.7,<0.8"}` |
+| B3 | `aibos` gehört nach `requires`, nie nach `depends` | `requires: {aibos: ">=0.8,<1.0"}` |
 | B4 | Eine Abhängigkeit wird **zuerst im Hub des verlangenden Pakets** gesucht, dann in der Hub-Liste; zusammengehörige Pakete am besten im selben Hub | — |
 | B5 | Ein gleichnamiges Paket in mehreren Hubs der Hub-Liste führt zum Abbruch mit Exit 3 und einer Rückfrage; Namen im eigenen Hub eindeutig halten | `skill-memo` in zwei Test-Hubs |
 | B6 | Mit `--from <repo>` hat das Paket keinen Hub; seine Abhängigkeiten kommen aus der Hub-Liste. Bei mehreren Treffern die Abhängigkeit vorher mit vollem Namen holen | `aibos --fetch aibex-aibos/skill-memo`, dann `--from` |

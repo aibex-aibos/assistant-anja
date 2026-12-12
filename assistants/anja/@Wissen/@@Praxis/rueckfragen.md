@@ -16,11 +16,14 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 01 Invarianten I7, I10, I11; 0
 | R8 | **Ausnahme für Memo-Skills:** Ein Skill, dessen Aufruf ausdrücklich ein Memo verlangt, darf es ohne Rückfrage schreiben, wenn die Spec des Pakets das als Grenze nennt; der Aufruf gilt dann als Auftrag | `memo`, `aibos-memo`, `5-8-zusammenfassung` |
 | R9 | **Aufruf von `aibos`:** `aibos` steht in der Regel nicht im `PATH`, und der Hook `PreToolUse` gibt im A/W nur einen einzelnen Befehl frei, der mit dem ausgeschriebenen Pfad des Weiterleiters beginnt (nicht `~`, nicht `$HOME`, kein `cd`, `;`, `&&`, `|`, `>`). Jeder Skill, der `aibos` aufruft, sagt deshalb wörtlich: „Rufe `aibos` über den Weiterleiter auf: mit dem absoluten Pfad aus dem Block `<aibos-kernel-skills>` deines Master-Kontexts, als einzelnen Befehl ohne `cd`, `;`, `&&`, `|` oder Umleitung." Ohne den Satz hält sich die KI an den Wortlaut, und der Aufruf scheitert (MAA, Memo 77) | in `SKILL.md`: `aibos --fetch <paket> --plan` plus der Satz |
 | R10 | **Auswahlwerkzeug:** Form und Laden regelt die Regel *Rückfragen und Ehrlichkeit*. Ein **Skill** mit Rückfragen sagt es trotzdem selbst (Absatz „Fragen“): Er wird auch dort ausgeführt, wo `knowledge-guided-dialog` nicht geholt ist (MAA, Memos 142, 144, 245: B59, B60, FG23/2) | Sandra 0.1 und 0.2: Fragen als Text statt Auswahl (MAA, Memo 114) |
+| R11 | **Skript vor Prosa:** Was ein Skill eindeutig richtig machen muss (Dateinamen, Fundorte, „nie überschreiben“), legt die Skizze als Aufgabe eines Skripts fest, nicht als Satz für das Modell. Gibt es kein Skript, nennt der Skill eine feste Folge von Befehlen | Nummer und Dateiname eines Memos vergibt ein Skript; ohne Skript: erst `ls <ordner>`, dann die höchste Nummer plus 1 |
+| R12 | **Fester Satz:** Erwartet die Spec eines Skills eine bestimmte Antwort im Chat (Sperre, Fehlermeldung, Ende der Antwort vor einer Wahl), schreibt der Skill sie als festen Satz mit Platzhaltern, und der Abnahmetest zitiert ihn wörtlich. Eine Regel in Prosa wie „in einem Satz, nichts weiter“ genügt nicht. Freie Antworten und Fragen im Auswahlwerkzeug sind nicht gemeint | „Nichts geändert: <Meldung des Skripts>“ |
 
 ## Was ein Paket deshalb mitbringen muss
 
 - Jeder Skill, der schreibt, beschreibt **Plan → Rückfrage → Ausführen** ausdrücklich in seiner `SKILL.md`. Ein Satz wie „ist der Wunsch eindeutig, ohne Rückfrage" ist ein Fehler (B2), außer bei einem Memo-Skill nach R8.
 - Befehle und Arbeitspferde haben einen Plan-Modus oder werden von einem Skill aufgerufen, der den Plan zeigt.
+- Was eindeutig sein muss, erledigt ein Skript oder eine feste Folge von Befehlen (R11); erwartete Antworten im Chat stehen als fester Satz im Skill (R12).
 - Jeder Skill, der `aibos` aufruft, trägt den Satz aus R9. Arbeitspferde (`~/.aibos/bin/<programm>`) gibt der Hook nicht frei; ihre Aufrufe fragt der Host wie gewohnt (Praxis *Arbeitspferde*).
 
 ## Schritte nach außen

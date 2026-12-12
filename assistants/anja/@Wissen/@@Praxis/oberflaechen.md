@@ -1,6 +1,6 @@
 # Praxis — Oberflächen
 
-Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Oberflächen*, *`/gui`*. AA-AIbex-AIOS, V0.3, Memo 60 und A10; V0.4, Memos 29, 31, 66 (B4), 67. Pakete `assistant-gaertner`, `app-taschenrechner` 0.5.1.
+Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Oberflächen*, *`/gui`*; Spec v0.8.0, 06 *Mods*. AA-AIbex-AIOS, V0.3, Memo 60 und A10; V0.4, Memos 29, 31, 66 (B4), 67. Pakete `assistant-gaertner`, `app-taschenrechner` 0.5.1.
 
 | # | Regel | Beispiel |
 |---|---|---|
@@ -14,6 +14,9 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Oberflächen*, *`/gui`*. A
 | O8 | Was erst Claude erledigt, darf in der Oberfläche **nicht erledigt aussehen** | „Belegt: A …" sah gespeichert aus (B4) |
 | O9 | In der CLI erscheint dieselbe Beschreibung als Menü; Kacheln mit `html` fehlen dort | — |
 | O10 | `/gui` ist ein Alias: im A/W als Hülle an der Vault-Root und in jedem Projekt registriert; er zeigt die Oberfläche des Assistenten, ohne Assistenten verweist er auf `/aibos-gui` | — |
+| O11 | Die **Spec einer Oberfläche legt für jede Liste die Reihenfolge fest** (Kacheln, Einträge, Optionen), sonst ordnet das Modell bei jedem Aufruf anders | „Kacheln in dieser Reihenfolge: Neu, Liste, Hilfe“ |
+| O12 | **Design vor dem ersten Kandidaten:** Bei einem Paket mit Oberfläche gibt der Auftraggeber das Design am Prototyp im Browser frei, bevor `-rc1` entsteht; festgehalten als Memo mit Bildschirmfoto | Prototyp als HTML-Datei im Konzeptprojekt, Freigabe-Memo mit Bild |
+| O13 | **Schwebende Teile einer Mod** (Karten, Menüs) siehst du vor dem Kandidaten in der Desktop-App an, am Rand des Fensters und mit langem Text; dafür genügt eine Ansichtskopie, kein Kandidat | Karte am rechten Rand mit einem Titel über zwei Zeilen |
 
 ## Zu beachten
 

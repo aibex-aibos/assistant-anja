@@ -21,6 +21,10 @@ Ob jede dieser Anpassungen bei der Entwicklung von AIBOS bewusst geplant war, l�
 | P11 | **Rückkopplung zulassen, aber festhalten.** Zeigt die Umsetzung eine Lücke oder eine bessere Idee, geht es zurück ins Konzept, nie still in den Code | Memo und Fragegruppe, Spec nachführen | v0.4: Taschenrechner während der Umsetzung neu entworfen |
 | P12 | **Am Ende zurückblicken.** Was lief gut, was würde die Methode verbessern? | 6.1 *Rückblick*, danach Cleanup mit der Übergabe im Plan | diese Best Practices selbst |
 
+## Nachträge
+
+Ändert ein Nachtrag (etwa in 3.2 oder 4.2) den sichtbaren Umfang eines Pakets, führst du im selben Commit das README, die `description` (im Manifest und bei einer Mod auch in `plugin.json`) und die Begriffe der Spec mit. Sonst beschreiben README, Hub und Spec ein anderes Paket als das, das geholt wird (P11).
+
 ## Maß halten
 
 Nicht jedes Paket braucht alles. Schlage den Umfang vor; der User entscheidet.
