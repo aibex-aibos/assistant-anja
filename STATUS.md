@@ -11,4 +11,4 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 5 | Private Skills (Spec 04) | ☑ | `anja-anlegen` 0.8.0 und `anja-pruefen` 0.9.0 mit M2 `">=0.8,<1.0"`; `anja-veroeffentlichen` 0.7.0 mit Begleitpaketen aus dem Hub und Schritt 9 `erledigt`; `anja-adopt` 0.3.0 neu: Schublade mit fester Folge, Reihenfolge und Optionen je Typ, feste Sätze |
 | 6 | Manifest und README (Spec 01) | ☑ | `version: 0.10.0`, `requires.aibos: ">=0.8,<1.0"`, `depends` mit `skill-ticket ~=0.2.0` und `knowledge-guided-dialog ~=0.4.0`, ohne `skill-improve`; README mit AIBOS 0.8, Upgrade von 0.9.x, *Verbesserungsvorschlag* mit `/ticket` |
 | 7 | Prüfen | ☑ | `anja-pruefen` ohne Befund: Manifest, `contents`, Versionen (Rolle 0.10.0, private Skills eigene), Verweise auf `@@Praxis/` auflösbar, `depends` im Hub (`skill-ticket` 0.2.0, `knowledge-guided-dialog` 0.4.0, `skill-cleanup` 0.2.1), keine Kennungen des Konzeptprojekts im Wissen |
-| 8 | Kandidat `v0.10.0-rc1` | ☐ | |
+| 8 | Kandidat `v0.10.0-rc1` | ☑ | eigener Commit mit `version: 0.10.0-rc1`, annotierter Tag lokal; `skill-ticket` 0.2.0 und `knowledge-guided-dialog` 0.4.0 im Hub |
