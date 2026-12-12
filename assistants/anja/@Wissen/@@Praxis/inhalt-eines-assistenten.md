@@ -1,6 +1,6 @@
 # Praxis — Inhalt eines Assistenten
 
-Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Assistenten*, *Auflösung*; 02 *Klassen*, *Assistent der Session*. AA-AIbex-AIOS, V0.4, Memos 27, 70. Pakete `assistant-gaertner`, `assistant-astronom` 0.3.1. MAA-Anja-AIOS-Expert, Memos 113, 124, 255 (V27), 260 (Stufen); Spec 05 von Anja (Selbstverbesserung); Specs 02–04 von `skill-ticket` 0.2; Spec 04 von `knowledge-guided-dialog` 0.4.0. MAS-Sandra-SDLC-Expert, Spec 04 *Rückfragen* (Q1–Q10).
+Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Assistenten*, *Auflösung*; 02 *Klassen*, *Assistent der Session*. AA-AIbex-AIOS, V0.4, Memos 27, 70. Pakete `assistant-gaertner`, `assistant-astronom` 0.3.1. MAA-Anja-AIOS-Expert, Memos 113, 124, 255 (V27), 260 (Stufen); Spec 05 von Anja (Selbstverbesserung); Specs 02–04 von `skill-ticket` 0.2; Spec 04 von `knowledge-guided-dialog` 0.5.0. MAS-Sandra-SDLC-Expert, Spec 04 *Rückfragen* (Q1–Q10).
 
 ## Aufbau im Paket
 
