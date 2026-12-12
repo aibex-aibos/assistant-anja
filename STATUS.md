@@ -9,6 +9,6 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 3 | Leitfaden und Inhalt (Spec 01, 02) | ☑ | `leitfaden.md`: Spec v0.8; Begriffe Ticket mit vier Typen, Schublade, Absetzen, Probebetrieb, Sammeln, Aufgreifen; Manifest `">=0.8,<1.0"`; `inhalt.md` ohne `rule-collect.md`, Vorlage mit `skill-ticket` |
 | 4 | Praxis (Spec 02) | ☐ | |
 | 5 | Private Skills (Spec 04) | ☑ | `anja-anlegen` 0.8.0 und `anja-pruefen` 0.9.0 mit M2 `">=0.8,<1.0"`; `anja-veroeffentlichen` 0.7.0 mit Begleitpaketen aus dem Hub und Schritt 9 `erledigt`; `anja-adopt` 0.3.0 neu: Schublade mit fester Folge, Reihenfolge und Optionen je Typ, feste Sätze |
-| 6 | Manifest und README (Spec 01) | ☐ | |
+| 6 | Manifest und README (Spec 01) | ☑ | `version: 0.10.0`, `requires.aibos: ">=0.8,<1.0"`, `depends` mit `skill-ticket ~=0.2.0` und `knowledge-guided-dialog ~=0.4.0`, ohne `skill-improve`; README mit AIBOS 0.8, Upgrade von 0.9.x, *Verbesserungsvorschlag* mit `/ticket` |
 | 7 | Prüfen | ☐ | |
 | 8 | Kandidat `v0.10.0-rc1` | ☐ | |

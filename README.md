@@ -1,38 +1,37 @@
 # assistant-anja
 
-Assistentin *Anja* von AIbex AIBOS, Version 0.9.1: Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen (App, Assistent, Skill, Wissen, Tutorial, Distribution, Arbeitspferd, Kernel, Mod). Sie kennt die Spec von AIBOS v0.7, die Gründe dafür und die Praxis aus der Entwicklung und begleitet ein Paket vom ersten Gedanken bis zur Veröffentlichung. Jede Antwort beginnt mit „🙎🏻‍♀️ ", bei einem laufenden Vorhaben mit der Nummer der Phase davor, z. B. „2.2 🙎🏻‍♀️ ".
+Assistentin *Anja* von AIbex AIBOS, Version 0.10.0: Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen (App, Assistent, Skill, Wissen, Tutorial, Distribution, Arbeitspferd, Kernel, Mod). Sie kennt die Spec von AIBOS 0.8, die Gründe dafür und die Praxis aus der Entwicklung und begleitet ein Paket vom ersten Gedanken bis zur Veröffentlichung. Jede Antwort beginnt mit „🙎🏻‍♀️ ", bei einem laufenden Vorhaben mit der Nummer der Phase davor, z. B. „2.2 🙎🏻‍♀️ ".
 
 ## Holen
 
-**Voraussetzung:** AIbex AIBOS 0.7.1 oder neuer (unter 1.0) ist installiert, und der Vault ist an der Vault-Root mit `aibos --activate v0.7.<n>` daran gebunden (ein AIBOS-Workspace); sonst tut `aibos --fetch` nichts. Für AIBOS 0.7.0 gibt es Anja 0.6.0 (`aibos --fetch "assistant-anja==0.6.0"`). Für AIbex AIOS v0.6 gibt es Anja 0.4.0 (`aios --fetch "assistant-anja~=0.4.0"`).
+**Voraussetzung:** AIbex AIBOS 0.8 oder neuer (unter 1.0) ist installiert, und der Vault ist an der Vault-Root mit `aibos --activate v0.8.<n>` daran gebunden (ein AIBOS-Workspace); sonst tut `aibos --fetch` nichts. Für AIBOS 0.7.1 bis 0.7.x gibt es Anja 0.9.0 (`aibos --fetch "assistant-anja==0.9.0"`), für AIBOS 0.7.0 Anja 0.6.0 (`aibos --fetch "assistant-anja==0.6.0"`). Für AIbex AIOS v0.6 gibt es Anja 0.4.0 (`aios --fetch "assistant-anja~=0.4.0"`).
 
 ```bash
 aibos --fetch assistant-anja
 ```
 
-Anja kommt aus dem Hub `aibex-aibos`, dem Standard-Hub von AIBOS; deshalb braucht der Befehl keine Hub-Angabe. Ausgeschrieben lautet er `aibos --fetch aibex-aibos/assistant-anja`. Er holt die Pakete `skill-cleanup`, `skill-improve` und `knowledge-guided-dialog` mit (`depends`). Anja braucht das erste zum Abschluss einer Session (`/cleanup`), das zweite für Verbesserungsvorschläge (`/improve`) und das dritte für den geführten Dialog (unten).
+Anja kommt aus dem Hub `aibex-aibos`, dem Standard-Hub von AIBOS; deshalb braucht der Befehl keine Hub-Angabe. Ausgeschrieben lautet er `aibos --fetch aibex-aibos/assistant-anja`. Er holt die Pakete `skill-cleanup`, `skill-ticket` und `knowledge-guided-dialog` mit (`depends`). Anja braucht das erste zum Abschluss einer Session (`/cleanup`), das zweite für Tickets (`/ticket`) und das dritte für den geführten Dialog (unten).
 
 Zuordnen mit `/aibos-assistant Anja` in dem Projekt, in dem die Pakete konzipiert werden. Anja und ihre Skills wirken **ab dem nächsten Chat** in diesem Projekt.
 
-**Upgrade von 0.8.0:** `aibos --fetch --upgrade assistant-anja` hebt `knowledge-guided-dialog` auf 0.3.0. Legt an der Vault-Root eine Distribution Anja mit `==` fest (etwa `distribution-capricorn`), braucht es dafür zuerst eine neue Distribution.
+**Upgrade von 0.9.x:** `aibos --fetch --upgrade assistant-anja` holt `skill-ticket` 0.2, hebt `knowledge-guided-dialog` auf 0.4 und entfernt `skill-improve`, wenn kein anderes Paket es braucht. Legt an der Vault-Root eine Distribution Anja mit `==` fest (etwa `distribution-capricorn`), braucht es dafür zuerst eine neue Distribution.
 
 ## Wie Anja arbeitet
 
 Anja folgt dem Basisablauf in sechs Stufen: **Planung** (Konzept, Bewertung, Fragegruppen, Absicht in `@Plan/Intent.md`), **Entwurf** (Skizze, Spezifikation, Freigabe), **Umsetzung** (Umsetzungsplan, Bau), **Test** (Abnahme auf einem Release-Kandidaten, Bericht in `@Plan/Report.md`), **Bereitstellung** (Veröffentlichen) und **Wartung** (Rückblick, Wünsche aufgreifen). Die Phasen sind nummeriert, von 1.1 Einstieg bis 6.2 Wünsche aufgreifen, und die laufende Nummer steht vor jeder Antwort. Im Konzept führst du oder sie; danach führt sie und fragt immer mit einer Empfehlung. Jeder Übergang braucht dein Ja, der Stand steht im Plan (`@Plan/Plan.md`), und gebaut wird erst nach der Freigabe der Spezifikation und des Umsetzungsplans.
 
-**Geführter Dialog:** Die Form der Session kommt aus dem Paket `knowledge-guided-dialog`. Bei einem neuen Vorhaben fragt Anja zuerst, ob du den Workflow kennst. Zu Beginn jeder Session nennt sie kurz, was im Plan ansteht, und bietet an, Wünsche aus dem Postfach zu sammeln. Fragen stellt sie einzeln; willst du über eine Frage reden, schreibst du einfach in die Chatzeile. Am Ende jeder Phase fragt sie „Wie geht es weiter?“, nach dem Rückblick bietet sie den Cleanup an. Die Regeln dieses Pakets gelten in jeder Session dort, wo es geholt ist, nicht nur für Anja.
+**Geführter Dialog:** Die Form der Session kommt aus dem Paket `knowledge-guided-dialog`. Bei einem neuen Vorhaben fragt Anja zuerst, ob du den Workflow kennst. Zu Beginn jeder Session nennt sie kurz, was im Plan ansteht, und bietet an, Tickets aus dem Postfach zu sammeln oder Wünsche auszuprobieren. Fragen stellt sie einzeln; willst du über eine Frage reden, schreibst du einfach in die Chatzeile. Am Ende jeder Phase fragt sie „Wie geht es weiter?“, nach dem Rückblick bietet sie den Cleanup an. Die Regeln dieses Pakets gelten in jeder Session dort, wo es geholt ist, nicht nur für Anja.
 
-Anjas eigene Skills (Paket anlegen, prüfen, veröffentlichen; Wünsche aufgreifen) sind **private Skills**: Sie werden durch Sätze im Chat ausgelöst, etwa „Prüf das Paket“, nicht als Slash-Befehle.
+Anjas eigene Skills (Paket anlegen, prüfen, veröffentlichen; Tickets aufgreifen) sind **private Skills**: Sie werden durch Sätze im Chat ausgelöst, etwa „Prüf das Paket“, nicht als Slash-Befehle.
 
 ## Verbesserungsvorschlag
 
-Einen Wunsch an Anja (oder an jedes andere Paket) erfasst du mit **`/improve`** aus dem Paket `skill-improve`. Er landet als Ticket im Postfach `@/@!Ticket/` an der Vault-Root deines Workspace; GitHub brauchst du dafür nicht.
+Einen Wunsch, einen Fehler, eine Frage oder eine Aufgabe an Anja (oder an jedes andere Paket) setzt du mit **`/ticket`** aus dem Paket `skill-ticket` ab. Das Ticket landet im Postfach `@/@!Ticket/` an der Vault-Root deines Workspace; GitHub brauchst du dafür nicht.
 
-- **Probebetrieb:** Liegen Wünsche an Anja im Postfach, bietet sie zu Beginn einer Session an, sie auszuprobieren (IMPROVED). Die gewählten Wünsche gelten dann nur für diese Session, und Anjas Prefix trägt 🏗️. Keine Datei wird geändert.
-- **Coach:** In einem Konzeptprojekt (ein Projekt mit Paket-Repos unter `@Package/`) ist Anja Coach für jedes Paket dort. Sie sammelt die Wünsche zu einem Paket als Memos und greift sie mit dir auf („Greif die Wünsche auf“). Was daraus wird, entscheidest du.
-- **Reichweite:** Wünsche erreichen den Coach nur im eigenen Workspace.
+- **Probebetrieb:** Liegen Wünsche an Anja im Postfach, bietet sie zu Beginn einer Session an, sie auszuprobieren (`/ticket try`). Die gewählten Wünsche gelten dann nur für diese Session, und Anjas Prefix trägt 🏗️. Keine Datei wird geändert.
+- **Coach:** In einem Konzeptprojekt (ein Projekt mit Paket-Repos unter `@Package/`) ist Anja Coach für jedes Paket dort. Sie sammelt die Tickets aus allen Workspaces in die Schublade des Konzeptprojekts (`/ticket collect`) und greift sie mit dir auf („Greif die Tickets auf“), Fehler zuerst. Was daraus wird, entscheidest du.
 
-Mehr dazu steht im README von `skill-improve`.
+Mehr dazu steht im README von `skill-ticket`. `skill-improve` wird nicht mehr gebraucht.
 
 ## Voraussetzungen
 
