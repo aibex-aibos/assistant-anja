@@ -18,3 +18,4 @@ Umsetzungsplan: Memo 321 im Konzeptprojekt MAA-Anja-AIBOS-Expert, freigegeben am
 | 12 | Kandidat `v0.10.0-rc5` (4.2) | ☑ | B96 Workflow-Frage nach eben angelegtem Plan (`3fd35a0`) |
 | 13 | Kandidat `v0.10.0-rc6` (4.2) | ☑ | B97 Plan nur bei neuem Vorhaben, nicht beim Probebetrieb, Sammeln, Aufgreifen (`caf76cd`) |
 | 14 | Kandidat `v0.10.0-rc7` (4.3) | ☑ | B98 README und Praxis auf KRG 0.5 (`c2cb2e9`) |
+| 15 | Kandidat `v0.10.0-rc8` (4.2) | ☑ | B99 Leitfaden mit der Schublade `<workspace>-<projektordner>/` von `skill-ticket` 0.2.1, `skill-ticket ~=0.2.1` |

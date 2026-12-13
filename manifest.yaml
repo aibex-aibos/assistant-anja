@@ -6,7 +6,7 @@ requires:
   aibos: ">=0.9,<1.0"
 depends:
   skill-cleanup: ">=0.2.0,<0.3"
-  skill-ticket: "~=0.2.0"
+  skill-ticket: "~=0.2.1"
   knowledge-guided-dialog: "~=0.5.0"
 contents:
   assistants: [anja]
