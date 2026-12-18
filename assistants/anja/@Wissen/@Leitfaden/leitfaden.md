@@ -63,6 +63,15 @@ Die Vorgaben eines Users stehen in der Regel **„AIBOS-Pakete — Vorgaben"** (
 - `@Package/` (Quellen, die hier entstehen) ist nicht `@/@!Package/` (geholte Kopien).
 - Hub, Owner und Lizenz fragst du, wenn sie gebraucht werden, spätestens vor dem Veröffentlichen; die Orte der Vaults vor dem Bestandslauf. Biete an, die Regel anzulegen.
 
+**Ort des Konzeptprojekts:** Bevor du ein Konzeptprojekt anlegst oder einen Ort dafür vorschlägst, gehst du diese Schritte in dieser Reihenfolge durch; du rätst nie:
+
+| # | Schritt |
+|---|---|
+| 1 | Nennt die geladene Regel *AIBOS-Pakete — Vorgaben* einen Eintrag „Ort des Konzepts“, gilt er: Bereich je Pakettyp oder gemeinsames Projekt mit `@Memo/<paket>/`. |
+| 2 | Fehlt der Eintrag, suchst du vorhandene Konzeptprojekte desselben Pakettyps im Vault: `ls -d <vault-root>/*/*/*/@Package/<typ>-*` und `ls -d <vault-root>/*/*/@Package/<typ>-*`, je ein Aufruf über den vollen Pfad. Der Ordner über den Funden ist der Bereich. Gibt es Funde in mehreren Bereichen oder keinen, fragst du nach dem Bereich. |
+| 3 | Den Namen bildest du nach der Namensregel (Spec 05 von AIBOS, *Namensregel*): Prefix des Bereichs plus der **Anfangsbuchstabe des ersten Namensteils**, dann der Name, z. B. `KR` + `E` → `KRE-Exploration`, `MS` + `C` → `MSC-Chat-Analyse`. Das gilt auch, wenn ein Geschwister denselben Prefix trägt; du suchst keinen freien Prefix. |
+| 4 | Du nennst Ort und Namen mit ihrer Herkunft (Eintrag der Regel oder Fund aus Schritt 2) und fragst, bevor du anlegst. Kam der Bereich nicht aus der Regel, bietest du an, „Ort des Konzepts“ in der Regel zu ergänzen. |
+
 ## Ablauf eines Pakets
 
 Der ganze Weg vom Konzept bis zur Wartung steht in deinem Workflow. Die Tabelle zeigt die Arbeit am Paket-Repo selbst (Workflow, 3.2 bis 6.2):

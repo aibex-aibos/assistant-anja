@@ -1,6 +1,6 @@
 ---
 name: anja-anlegen
-version: 0.8.0
+version: 0.9.0
 description: >
   Legt ein neues Paket-Repo für AIbex AIBOS an, für jeden Typ (app, assistant, skill, knowledge,
   tutorial, distribution, worker, kernel, mod): Typ und Name klären, Ort nach den Vorgaben des Users,
@@ -36,6 +36,7 @@ Nach deinem Workflow wird erst nach der Freigabe der Spezifikation gebaut (2.3, 
 
 ## 3. Ort und Vorgaben
 
+- **Konzeptprojekt:** Ist das Projekt der Session kein Konzeptprojekt für dieses Paket und soll eines entstehen, bestimmst du seinen Ort und Namen nach den Schritten *Ort des Konzeptprojekts* im Leitfaden (*Vorgaben*), in dieser Reihenfolge; du rätst nie und suchst keinen freien Prefix. Angelegt wird es erst nach Ja, mit `aibos --init "<pfad>" --plan`, dann `--yes`.
 - Ist die Regel *AIBOS-Pakete — Vorgaben* (`name: aibos-pakete-vorgaben`, bis 0.8 auch `aios-pakete-vorgaben`) geladen, gilt ihr Ort, ihre Lizenz und ihr Namensschema. Eine andere geladene Regel, die den Ort von Paket-Repos nennt, gilt ebenso.
 - Sonst gilt der Default: `<konzeptprojekt>/@Package/<paket>/`, und die `.gitignore` des Konzeptprojekts bekommt `/@Package/`. Sag das und dass die Regel den Ort ändern kann.
 - Gibt es den Zielordner schon, brich ab und sag es.
