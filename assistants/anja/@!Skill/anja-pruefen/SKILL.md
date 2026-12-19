@@ -1,6 +1,6 @@
 ---
 name: anja-pruefen
-version: 0.9.0
+version: 0.10.0
 description: >
   Prüft ein Paket-Repo von AIbex AIBOS gegen die Spec und die Praxis: Manifest, Namen,
   contents gegen die Ordner, Versionen, Frontmatter von Skills und Assistenten, Wissen,
@@ -43,6 +43,7 @@ Lies vor jedem Block die genannte Praxis.
 | Abhängigkeiten | nötig, mit `~=`-Bereich (bei Distributionen `==`), im Ziel-Hub vorhanden (`aibos --library <paket>`, nur lesend); bei einem Kandidaten ist jeder Bereich aus dem Hub erfüllbar: eine Vorabversion erfüllt keinen Bereich ohne Vorabkennung, sonst ein Befund mit dem Vorschlag, den endgültigen Tag der Abhängigkeit lokal zu setzen (`getaggte-staende.md`, T10); braucht ein Skill ein Programm, steht das `worker`-Paket in `depends` und der Skill ruft `~/.aibos/bin/<programm>` statt des `PATH`, ohne Installationsanweisung im Chat | `abhaengigkeiten.md`, `arbeitspferde.md` |
 | Lizenz | nach den Vorgaben; bei Apache-2.0 `LICENSE` und `NOTICE` vorhanden | Leitfaden, *Vorgaben* |
 | Inhalt | keine Memos, Notizen, Testdaten, `.DS_Store`, Geheimnisse; `README.md` vorhanden; Arbeitsbaum committet (`git -C <repo> status`). `STATUS.md` ist kein Befund; steht der Commit eines Release-Kandidaten an oder ist er getaggt, müssen alle Schritte darin ☑ sein | Leitfaden; `manifest-und-versionen.md`, *Dateien im Paket-Repo* |
+| Logo | gibt es `logo/`, dann genau `logo/logo.png`: PNG, quadratisch, mindestens 256 × 256 px, mit Alpha (`sips -g pixelWidth -g pixelHeight -g hasAlpha -g format <repo>/logo/logo.png`); kein Logo ist kein Befund | `manifest-und-versionen.md`, *Logo* |
 | Paket-Spec | Elemente, Verhalten, Grenzen und Lizenz wie in der Spezifikation des Pakets; Abnahmetest vorhanden; Ausgangslage des Abnahmetests passt zu den Regeln des Pakets und von AIBOS | Spezifikation des Pakets |
 
 ## 3. Bericht

@@ -46,4 +46,17 @@ license: MIT
 
 ## Dateien im Paket-Repo
 
-Das Paket-Repo enthält nur, was beim Ausrollen gebraucht wird: `manifest.yaml`, `README.md`, Lizenzdateien und die Elemente. Einzige Ausnahme ist **`STATUS.md`** mit dem Stand eines freigegebenen Umsetzungsplans (Schritte mit ☐/☑ und Ergebnis), solange er läuft; jedes Vorhaben hat einen Umsetzungsplan, auch in der verkürzten Form; im Tag eines Release-Kandidaten sind alle Schritte ☑ (Workflow, 3.1; MAA, Memo 120, R18, R19; Memo 259, F86). Der Commit nach der Abnahme, der `version` auf `<x.y.z>` setzt, entfernt `STATUS.md`; sonst kommt es beim Holen in die Projekte der Anwender (MAA, Memo 138, B57). Memos, Notizen und Testdaten gehören ins Konzeptprojekt.
+Das Paket-Repo enthält nur, was beim Ausrollen gebraucht wird: `manifest.yaml`, `README.md`, Lizenzdateien, die Elemente und, wenn es eines gibt, das Logo `logo/logo.png` (*Logo*). Einzige Ausnahme ist **`STATUS.md`** mit dem Stand eines freigegebenen Umsetzungsplans (Schritte mit ☐/☑ und Ergebnis), solange er läuft; jedes Vorhaben hat einen Umsetzungsplan, auch in der verkürzten Form; im Tag eines Release-Kandidaten sind alle Schritte ☑ (Workflow, 3.1; MAA, Memo 120, R18, R19; Memo 259, F86). Der Commit nach der Abnahme, der `version` auf `<x.y.z>` setzt, entfernt `STATUS.md`; sonst kommt es beim Holen in die Projekte der Anwender (MAA, Memo 138, B57). Memos, Notizen und Testdaten gehören ins Konzeptprojekt.
+
+## Logo
+
+Ein Paket darf ein Logo mitbringen, damit Oberflächen wie das AIBOS-Studio es anzeigen können (MAA, Memo 358; Konvention von iHux, noch nicht in der Spec von AIBOS 0.9).
+
+| # | Regel |
+|---|---|
+| L1 | **Ort:** genau eine Datei `logo/logo.png` im Paket-Repo, neben `manifest.yaml`; kein Feld im Manifest. Beim Holen kommt sie mit dem ganzen Paket nach `@/@!Package/<paket>/logo/logo.png`; ins Wissen gerät sie nicht, weil nur `assistants/`, `skills/`, `knowledge/` ausgerollt werden |
+| L2 | **Format:** PNG, quadratisch, mindestens 256 × 256 px, mit Alpha; ein nicht quadratisches Bild wird ohne Verzerrung auf eine transparente Fläche gesetzt, nicht beschnitten |
+| L3 | **Optional:** Ein Paket ohne Logo ist kein Befund; ein Logo mit anderem Namen, Format oder Ort schon |
+| L4 | **Quelle:** Das Original bleibt im Konzeptprojekt (`@Logo/`), im Paket liegt nur die fertige Datei |
+
+Beispiel: `assistant-anja` 0.11.0, aus `@Logo/Anja-Logo.jpg` (266 × 250 px) als `logo/logo.png` (256 × 256 px, oben und unten transparent).

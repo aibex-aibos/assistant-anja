@@ -5,7 +5,7 @@ Der Leitfaden ist geladen. Die Praxis ist verfügbar: Lies das passende Dokument
 | Datei | Inhalt | Lesen, wenn … |
 |---|---|---|
 | `@@Praxis/namen-und-arten.md` | Paketnamen, Elementnamen, Titel, verbotene Namen | ein Paket oder Element benannt oder ein Name geprüft wird |
-| `@@Praxis/manifest-und-versionen.md` | vollständiges Manifest, `contents`, SemVer, Versionen der Elemente, Standardbereich, `STATUS.md` im Paket-Repo | ein Manifest geschrieben oder geprüft oder eine Version erhöht wird |
+| `@@Praxis/manifest-und-versionen.md` | vollständiges Manifest, `contents`, SemVer, Versionen der Elemente, Standardbereich, `STATUS.md` im Paket-Repo, Logo `logo/logo.png` | ein Manifest geschrieben oder geprüft, eine Version erhöht oder ein Logo ins Paket gelegt wird |
 | `@@Praxis/getaggte-staende.md` | Tags, Release-Kandidaten, Cache bei `--from`, Ablauf einer neuen Version | getaggt, korrigiert oder eine neue Version gemacht wird |
 | `@@Praxis/inhalt-eines-assistenten.md` | Aufbau, Frontmatter, Rollentext, Wissen und Auflösung eines Assistenten; private Skills; Vorlage *Rückfragen und Entscheidungen*; Vorlage der Selbstverbesserung mit `skill-ticket`, ohne eigene Skills | ein Assistent entworfen, spezifiziert oder geprüft wird |
 | `@@Praxis/grenzen-und-ehrlichkeit.md` | Grenzen im Rollentext, nicht raten, Quelle nennen, Fundstelle vor Empfehlungen | ein Rollentext geschrieben wird, eine Frage außerhalb des Wissens liegt oder du zu Versionen, Tags oder Formaten etwas empfiehlst |
