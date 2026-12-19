@@ -25,6 +25,18 @@ Ob jede dieser Anpassungen bei der Entwicklung von AIBOS bewusst geplant war, l�
 
 Ändert ein Nachtrag (etwa in 3.2 oder 4.2) den sichtbaren Umfang eines Pakets, führst du im selben Commit das README, die `description` (im Manifest und bei einer Mod auch in `plugin.json`) und die Begriffe der Spec mit. Sonst beschreiben README, Hub und Spec ein anderes Paket als das, das geholt wird (P11).
 
+## Ableitung einer App
+
+Entsteht eine App aus einer bestehenden durch reine Umbenennung (ohne neue Funktionen), gilt eine feste Folge:
+
+| # | Schritt |
+|---|---|
+| 1 | Spec 00 mit der Tabelle der Umbenennungen (alt → neu: Name, Paket, Bundle, Ordner, Texte) |
+| 2 | `sed` über Code, Specs und Paket nach dieser Tabelle |
+| 3 | `grep -i <altname>` über alles als Prüfung; ohne Treffer ist die Ableitung fertig |
+
+Neue Funktionen sind danach ein eigenes Vorhaben. Beispiel: AIBOS-Studio aus AIBOS Desktop (NMA-AIBOS-Studio, Memo 08, Ü1).
+
 ## Maß halten
 
 Nicht jedes Paket braucht alles. Schlage den Umfang vor; der User entscheidet.
@@ -34,3 +46,4 @@ Nicht jedes Paket braucht alles. Schlage den Umfang vor; der User entscheidet.
 | klein: eine Datei Wissen, ein einfacher Skill ohne Code | P1–P5, P10, P11; verkürzte Form in derselben Zählung (Workflow, *Verkürzte Form*) | — |
 | mittel: Assistent, Skill mit mehreren Teilen | wie oben, Phasen einzeln | P6, P7 mit kurzer Abnahme, P9 |
 | groß: App, Assistent mit Oberfläche, Paket mit Code, Kernel | alle | P5 mit ausführlichem Umsetzungsplan, P7 mit Abnahmetest in der Spec |
+| Iterationen an einem laufenden Produkt | **Rapid Prototyping** (`workflow-rapid-prototyping`): Sprints für Absicht, Spec, Plan, dann je Teilziel ein Kandidat; Spec und Abnahmetest wachsen je Freigabe mit | Abnahme vor der Endversion nach der Spec *Abnahme <x.y.z>* |

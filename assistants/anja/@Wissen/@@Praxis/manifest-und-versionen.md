@@ -44,6 +44,10 @@ license: MIT
 | V6 | Ohne Bereich geholt gilt unter 1.0 `~=0.Y.Z` (nur Patches derselben Minor-Version), ab 1.0 `~=X.Y`, jeweils von der höchsten Version, die zur Bindung passt (`requires.aibos`) | `app-taschenrechner` 0.1.0 → `>=0.1.0,<0.2.0` |
 | V7 | Jede Änderung am Inhalt, auch ein Satz im Rollentext, ist eine neue Version | Astronom 0.1.0 → 0.2.0 für einen Satz (V0.4, Memo 27) |
 
+## Eigene YAML-Formate
+
+Legt ein Paket ein eigenes YAML-Format fest (etwa eine Definition `workflow.yaml`), meidet es die Wörter `yes`, `no`, `on`, `off` als Schlüssel und als ungequotete Werte. PyYAML folgt YAML 1.1 und liest sie als `True` bzw. `False`, und der Kernel liest Manifeste und andere Dateien mit PyYAML. Braucht ein Wert eines dieser Wörter, steht er in Anführungszeichen. Beispiel: In `knowledge-workflows` wurde der Schlüssel `on:` für Übergänge als `True` gelesen und in `events` umbenannt (KRW-Workflows, Memo 12, B1). `anja-pruefen` prüft das im Block *Eigene Formate*.
+
 ## Dateien im Paket-Repo
 
 Das Paket-Repo enthält nur, was beim Ausrollen gebraucht wird: `manifest.yaml`, `README.md`, Lizenzdateien, die Elemente und, wenn es eines gibt, das Logo `logo/logo.png` (*Logo*). Einzige Ausnahme ist **`STATUS.md`** mit dem Stand eines freigegebenen Umsetzungsplans (Schritte mit ☐/☑ und Ergebnis), solange er läuft; jedes Vorhaben hat einen Umsetzungsplan, auch in der verkürzten Form; im Tag eines Release-Kandidaten sind alle Schritte ☑ (Workflow, 3.1; MAA, Memo 120, R18, R19; Memo 259, F86). Der Commit nach der Abnahme, der `version` auf `<x.y.z>` setzt, entfernt `STATUS.md`; sonst kommt es beim Holen in die Projekte der Anwender (MAA, Memo 138, B57). Memos, Notizen und Testdaten gehören ins Konzeptprojekt.

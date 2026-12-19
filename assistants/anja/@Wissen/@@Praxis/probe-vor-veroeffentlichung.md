@@ -14,6 +14,19 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 03 *Registrieren* (Wirksamkeit
 | P8 | **Live-Probe** mit einem kleinen Modell (z. B. haiku) oder als Headless-Lauf ohne die Regeln des Users (Praxis *Testvorlagen*) | `claude -p` im Testprojekt |
 | P9 | Korrigieren, `version` im Manifest auf `-rc<n+1>`, committen, neuen Kandidaten taggen, im Testprojekt neu holen (Praxis *Getaggte Stände*) | `aibos --fetch "<paket>==0.1.0-rc2" --from <repo> --to <testprojekt>` |
 
+## Apps mit eingebautem Chat
+
+Läuft die bauende Session in der App selbst (Chat über `claude -p` als Kind der App, etwa AIBOS Desktop oder AIBOS-Studio), gelten feste Schritte:
+
+| # | Schritt |
+|---|---|
+| 1 | Die App nie von außen beenden (`quit`, `kill`, `make install`): Das beendet den eigenen Zug |
+| 2 | Kandidaten bereitlegen (`make stage`) und in der App per „Update übernehmen“ übernehmen |
+| 3 | Die laufende App mit `ps -axo command` prüfen, nicht mit `pgrep` (sieht Prozesse aus dem Bauordner nicht) |
+| 4 | Ein Neustart von außen nur über ein Skript in eigener Session, das auf das Ende des eigenen Zugs wartet |
+
+Beispiel: NMA-AIBOS-Studio 0.2 (Memos 12, 13, 19; Projektregel *Kandidaten mit make stage*).
+
 ## Zu beachten
 
 - Das Testprojekt ist ein eigenes Projekt mit `@/`, z. B. ein Unterprojekt des Konzeptprojekts; ein Assistent wird dort dem Projekt zugeordnet.

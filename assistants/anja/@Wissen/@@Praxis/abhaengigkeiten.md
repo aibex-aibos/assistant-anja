@@ -22,6 +22,8 @@ Quellen: Spec v0.7.0 (bis v0.6.6 mit „aios“), 06 *`manifest.yaml`*, *Version
 - **„no version fulfils the ranges“** im `--plan`: Lies die Bereiche, die die Meldung nennt, und woher sie kommen (`packages:`, `depends`, Distribution), bevor du etwas änderst.
 - **Distribution mit `==`:** Legt eine Distribution an einer Vault-Root das Paket mit `==` fest (`required_by` in `lock.yaml`), ist eine neue Distribution ein eigener Schritt vor dem Upgrade; der Bestandslauf und die Skizze nennen ihn. Beispiel: `distribution-capricorn` 0.11.0 hielt `assistant-anja ==0.5.0` fest (MAA, Memos 188, 199: B67).
 
+- **Verweis statt Abschrift:** Pfade und Formate einer Abhängigkeit (Schublade, Dateinamen, Felder) nennt ein Paket per Verweis auf deren Spec mit Version, z. B. „Schublade nach Spec 02 von `skill-ticket` 0.2.1“, nicht wörtlich; sonst veraltet die Abschrift mit der nächsten Version der Abhängigkeit (MAA, Memo 353: V33; B99).
+
 ## Paketwechsel bei der Aktivierung
 
 `aibos --activate v<version> <vault-root>` prüft für alle Projekte des Vaults, ob die geholten Pakete mit dem neuen Kernel laufen (`requires.aibos`), und stellt sie im selben Plan auf die höchste passende Version um; der Plan zeigt das unter `packages for AIBOS <version>` mit allen Unterschritten. Gibt es keine passende Version, bricht die Aktivierung ab, bevor etwas geschieht. Ein Paket braucht deshalb vor einer neuen Kernel-Version eine Version mit passender Obergrenze (Praxis *Veröffentlichen*, V3).
