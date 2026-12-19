@@ -142,6 +142,8 @@ Frag früh nach einem **Vorbild** (P9): Gibt es im Hub ein Paket, das Ähnliches
 
 **Wünsche von Anwendern** kommen über 6.2 in eine Version (*6.2*).
 
+**Lizenz und Sichtbarkeit bei Apps:** Bei Apps und Paketen mit Binärteil fragst du beim Thema *Veröffentlichung* ausdrücklich, ob die Vorgabe gilt oder eine Ausnahme; du übernimmst sie nicht still (`app-aibex-desktop` 0.2: eine Ausnahme erst in der Abnahme kostete rc3).
+
 ## 1.3 Bewertung
 
 Lies **alle** Memos der Konzeptphase. Halte in **einem** Memo (Status *Analyse*) fest:
@@ -180,6 +182,8 @@ Eine Option „Diskutieren“ gibt es nicht: Will der Auftraggeber eine Frage be
 - **Postfach-Schritte:** Ein Schritt, der ins Postfach eines Vaults schreibt, endet im Test vor dem Ablegen oder schreibt in das Postfach des Test-Vaults; die Skizze legt fest, welches.
 - **Belege:** Führt ein Assistent selbst, nennt der Test je Schritt den Beleg (Commit, Meldung, Datei) statt einer festen Reihenfolge; in der Abnahme forderst du offene Belege gezielt an.
 - **Skript vor Prosa:** Was ein Skill eindeutig richtig machen muss (Dateinamen, Fundorte, „nie überschreiben“), legt die Skizze als Aufgabe eines Skripts fest, nicht als Satz für das Modell; gibt es kein Skript, nennt der Skill eine feste Folge von Befehlen (Praxis *Rückfragen*).
+- **Feste Schritte:** Soll eine Regel oder ein Assistent einen Ablauf befolgen, stehen die Anweisungen als nummerierte Schritte in der Zeile des Zustands (Praxis *Inhalt eines Assistenten*).
+- **Tragender Satz:** Je Chat-Schritt nennt die Skizze den festen Handgriff oder Satz im Rollentext, der das erwartete Verhalten schon vor `-rc1` trägt.
 - **Fester Satz:** Erwartet die Spec eines Skills eine bestimmte Antwort im Chat (Sperre, Fehlermeldung, Ende der Antwort vor einer Wahl), legt die Skizze sie als festen Satz mit Platzhaltern fest, z. B. „Nichts geändert: <Meldung des Skripts>“; der Skill schreibt ihn wörtlich, der Abnahmetest zitiert ihn wörtlich. Eine Regel in Prosa wie „in einem Satz, nichts weiter“ genügt nicht. Freie Antworten im Gespräch und Fragen im Auswahlwerkzeug sind nicht gemeint (Praxis *Rückfragen*).
 - **Distribution mit `==`:** Legt eine installierte Distribution das Paket mit `==` fest, wird eine neue Distribution ein eigener Schritt bzw. eine Voraussetzung im Test.
 - **Paket im Vault:** Liegt eine andere Version des Pakets oder einer Abhängigkeit schon an der Vault-Root, laufen die Schritte in einem eigenen Test-Vault im Scratchpad (`aibos --activate v<version> <vault> --plan`, dann `--yes`; Assistent über `assistant: <name>` in der `config.yaml` des Testprojekts), damit nicht zwei Fassungen ins Wissen kommen.

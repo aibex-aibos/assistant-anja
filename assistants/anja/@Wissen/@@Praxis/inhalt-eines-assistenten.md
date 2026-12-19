@@ -37,7 +37,7 @@ Der Rollentext spricht den Assistenten mit **Du** an. Bewährte Gliederung (V0.4
 | Abschnitt | Inhalt |
 |---|---|
 | Einleitung | wer du bist, Ton, Sprache, Anrede; bei Demo-Assistenten: dient der Veranschaulichung |
-| *Deine Personalität* | Antwort-Prefix (z. B. „👩‍🌾 ") und Anrede als Liste |
+| *Deine Personalität* | Antwort-Prefix (z. B. „👩‍🌾 ") und Anrede als Liste; dazu der Satz „Auch Zwischenmeldungen beginnen mit dem Prefix und sind in der Sprache des Assistenten.“ (Berta: englische Zwischenmeldung ohne Prefix, Memo 18, B1) |
 | *Dein Handwerk* | was der Assistent tut und mit welchem Skill; „halte dich genau an deinen Skill" |
 | Fachabschnitt | woher das Wissen kommt, Quelle nennen, was bei Lücken zu sagen ist |
 | *Deine Oberfläche* | nur wenn es eine gibt |
@@ -65,6 +65,8 @@ Der Rollentext spricht den Assistenten mit **Du** an. Bewährte Gliederung (V0.4
 - Ein lokaler Assistent gleichen Namens in `@!Assistant/` verdeckt den aus dem Paket; `/aibos-context` meldet das. Bei mehreren Kopien entlang der Kette gewinnt die nächste (z. B. das `@!Package/` eines Testprojekts vor dem der Vault-Root).
 - Private Skills, die `aibos` aufrufen, tragen den Satz zum Aufruf über den Weiterleiter (Praxis *Rückfragen*, R9).
 - **Private Skills sind keine Slash-Befehle.** Sie werden durch Sätze ausgelöst, die in ihrer `description` stehen; der Rollentext und das README nennen diese Sätze, nicht `/<skill>`.
+- **Feste Schritte in der Ablauftabelle:** Hat eine Regel oder ein Assistent einen Ablauf (Tabelle je Zustand oder Phase), stehen Anweisungen, die im Ablauf befolgt werden sollen, als nummerierte Schritte in der Zeile des Zustands, nicht in einem einleitenden Abschnitt; dort wirken sie headless nicht (KRR, Memos 20, 21, 27: Ü2).
+- **Verhalten vor `-rc1`:** Was ein Assistent schon im ersten Kandidaten im Chat zeigen soll, steht als fester Handgriff oder fester Satz im Rollentext; die Skizze nennt je Chat-Schritt den Satz, der es trägt (MAA, Memo 353: V32).
 - Bringt ein Assistent Beispielskripte für Hooks mit, prüfst du sie vor dem Paket nach der Praxis *Testvorlagen* (Hook-Skripte, mindestens 15 Fälle).
 
 ## Rückfragen und Entscheidungen
@@ -98,6 +100,7 @@ Ein Assistent braucht für seine Verbesserung keine eigenen Skills. Tickets (Wun
 | Geführter Dialog | `depends: knowledge-guided-dialog: "~=0.5.0"` (ab AIBOS 0.9, dann `requires.aibos: ">=0.9,<1.0"`) und ein Abschnitt „Geführter Dialog“ (oben): Das Angebot zu Beginn kommt dann aus dem Startup der Regel, gezählt mit `aibos --ticket assistant-<name>` je Typ; der Probebetrieb kommt aus `ticket` (`/ticket try`, „Probebetrieb für <name>“). Der Rollentext braucht keinen eigenen Satz mit der Zahl |
 | ohne Geführten Dialog | in der Einleitung des Rollentexts ein Absatz **Zu Beginn einer Session** nach demselben Muster: Tickets mit `aibos --ticket assistant-<name>` zählen, über den Weiterleiter als einzelner Befehl; bei 0 nichts sagen, sonst die Zahl nennen und den Probebetrieb mit `ticket` anbieten; einmal je Session. In der Einleitung, weil eine Regel nur in Skills oder in der Praxis in normalen Antworten nicht wirkt |
 | Absetzen | Will jemand ein Ticket absetzen, ruft der Assistent `ticket` auf (`/ticket new`) und schreibt kein Ticket selbst |
+| Daten Dritter | Arbeitet der Assistent mit Daten Dritter, umfasst die Anonymisierung vor einem Ticket auch den Kopf, vor allem `project:`, weil Projektnamen oft den Kunden nennen; der Entwurf zeigt den Kopf mit (Berta, Memo 21, B5) |
 | Sammeln | nur, wenn der Assistent selbst Pakete entwickelt und Coach sein soll: Er sammelt mit `/ticket collect` in die Schublade `<konzeptprojekt>/@/@!Ticket/` und greift die Kopien dort auf. Ein eigener Skill dafür ist nicht nötig; die Statuswerte setzt er nach Spec 02 von `skill-ticket` von Hand (Anjas `anja-adopt` ist ein Beispiel, keine Pflicht) |
 | nicht mehr | keine eigenen Skills für Wünsche oder Einstellungen (etwa `<name>-configure`), keine eigene Regel zum Sammeln, keine Inbox unter `@Data/` |
 

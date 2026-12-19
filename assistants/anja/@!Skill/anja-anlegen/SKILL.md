@@ -63,7 +63,7 @@ Woher: ein lokaler Klon (z. B. `~/git/<owner>/<repo>`, nach den Vorgaben), sonst
 
 ## 5. Plan zeigen und fragen
 
-Zeige vor dem Schreiben: Zielordner, Dateien mit Kurzinhalt, `manifest.yaml` vollständig, Lizenzdateien, Eintrag in `.gitignore` (falls Default). Schreibe erst nach Ja (`@@Praxis/rueckfragen.md`).
+Zeige vor dem Schreiben: Zielordner, Dateien mit Kurzinhalt, `manifest.yaml` vollständig, Lizenzdateien, Eintrag in `.gitignore` (falls Default). Bei `app` und Paketen mit Binärteil fragst du dabei ausdrücklich, ob Lizenz und Sichtbarkeit der Vorgaben gelten oder eine Ausnahme; du übernimmst die Vorgabe nicht still. Schreibe erst nach Ja (`@@Praxis/rueckfragen.md`).
 
 ## 6. Anlegen
 
