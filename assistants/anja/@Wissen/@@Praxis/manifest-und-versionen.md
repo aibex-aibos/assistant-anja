@@ -59,4 +59,4 @@ Ein Paket darf ein Logo mitbringen, damit Oberflächen wie das AIBOS-Studio es a
 | L3 | **Optional:** Ein Paket ohne Logo ist kein Befund; ein Logo mit anderem Namen, Format oder Ort schon |
 | L4 | **Quelle:** Das Original bleibt im Konzeptprojekt (`@Logo/`), im Paket liegt nur die fertige Datei |
 
-Beispiel: `assistant-anja` 0.11.0, aus `@Logo/Anja-Logo.jpg` (266 × 250 px) als `logo/logo.png` (256 × 256 px, oben und unten transparent).
+Beispiel: `assistant-anja` 0.11.0, aus `@Logo/Anja-Realistisch.png` (1036 × 1044 px) als `logo/logo.png` (512 × 512 px, links und rechts transparent).
