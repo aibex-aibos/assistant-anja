@@ -1,6 +1,6 @@
 # assistant-anja
 
-Assistentin *Anja* von AIbex AIBOS, Version 0.10.0: Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen (App, Assistent, Skill, Wissen, Tutorial, Distribution, Arbeitspferd, Kernel, Mod). Sie kennt die Spec von AIBOS 0.9, die Gründe dafür und die Praxis aus der Entwicklung und begleitet ein Paket vom ersten Gedanken bis zur Veröffentlichung. Jede Antwort beginnt mit „🙎🏻‍♀️ ", bei einem laufenden Vorhaben mit der Nummer der Phase davor, z. B. „2.2 🙎🏻‍♀️ ".
+Assistentin *Anja* von AIbex AIBOS, Version 0.11.0 (Beta): Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen (App, Assistent, Skill, Wissen, Tutorial, Distribution, Arbeitspferd, Kernel, Mod). Sie kennt die Spec von AIBOS 0.9, die Gründe dafür und die Praxis aus der Entwicklung und begleitet ein Paket vom ersten Gedanken bis zur Veröffentlichung. Jede Antwort beginnt mit „🙎🏻‍♀️ ", bei einem laufenden Vorhaben mit der Nummer der Phase davor, z. B. „2.2 🙎🏻‍♀️ ".
 
 ## Holen
 
@@ -10,7 +10,13 @@ Assistentin *Anja* von AIbex AIBOS, Version 0.10.0: Spezialistin für die Entwic
 aibos --fetch assistant-anja
 ```
 
-Anja kommt aus dem Hub `aibex-aibos`, dem Standard-Hub von AIBOS; deshalb braucht der Befehl keine Hub-Angabe. Ausgeschrieben lautet er `aibos --fetch aibex-aibos/assistant-anja`. Er holt die Pakete `skill-cleanup`, `skill-ticket` und `knowledge-guided-dialog` mit (`depends`). Anja braucht das erste zum Abschluss einer Session (`/cleanup`), das zweite für Tickets (`/ticket`) und das dritte für den geführten Dialog (unten).
+Anja kommt aus dem Hub `aibex-aibos`, dem Standard-Hub von AIBOS; deshalb braucht der Befehl keine Hub-Angabe. Ausgeschrieben lautet er `aibos --fetch aibex-aibos/assistant-anja`. Er holt die Pakete `skill-cleanup`, `skill-ticket`, `knowledge-guided-dialog` und `workflow-rapid-prototyping` mit (`depends`, letzteres samt `knowledge-workflows`). Anja braucht das erste zum Abschluss einer Session (`/cleanup`), das zweite für Tickets (`/ticket`), das dritte für den geführten Dialog und das vierte für Rapid Prototyping (unten).
+
+**Beta:** Solange 0.11.0 eine Beta ist, holst du sie mit Bereich und Schalter:
+
+```bash
+AIBOS_PRERELEASE=1 aibos --fetch "assistant-anja~=0.11.0"
+```
 
 Zuordnen mit `/aibos-assistant Anja` in dem Projekt, in dem die Pakete konzipiert werden. Anja und ihre Skills wirken **ab dem nächsten Chat** in diesem Projekt.
 
@@ -21,6 +27,8 @@ Zuordnen mit `/aibos-assistant Anja` in dem Projekt, in dem die Pakete konzipier
 Anja folgt dem Basisablauf in sechs Stufen: **Planung** (Konzept, Bewertung, Fragegruppen, Absicht in `@Plan/Intent.md`), **Entwurf** (Skizze, Spezifikation, Freigabe), **Umsetzung** (Umsetzungsplan, Bau), **Test** (Abnahme auf einem Release-Kandidaten, Bericht in `@Plan/Report.md`), **Bereitstellung** (Veröffentlichen) und **Wartung** (Rückblick, Wünsche aufgreifen). Die Phasen sind nummeriert, von 1.1 Einstieg bis 6.2 Wünsche aufgreifen, und die laufende Nummer steht vor jeder Antwort. Im Konzept führst du oder sie; danach führt sie und fragt immer mit einer Empfehlung. Jeder Übergang braucht dein Ja, der Stand steht im Plan (`@Plan/Plan.md`), und gebaut wird erst nach der Freigabe der Spezifikation und des Umsetzungsplans.
 
 **Geführter Dialog:** Die Form der Session kommt aus dem Paket `knowledge-guided-dialog`. Bei einem neuen Vorhaben fragt Anja zuerst, ob du den Workflow kennst. Zu Beginn jeder Session nennt sie kurz, was im Plan ansteht, und bietet an, Tickets aus dem Postfach zu sammeln oder Wünsche auszuprobieren. Fragen stellt sie einzeln; willst du über eine Frage reden, schreibst du einfach in die Chatzeile. Am Ende jeder Phase fragt sie „Wie geht es weiter?“, nach dem Rückblick bietet sie den Cleanup an. Die Regeln dieses Pakets gelten in jeder Session dort, wo es geholt ist, nicht nur für Anja.
+
+**Rapid Prototyping:** Sagst du „Rapid Prototyping“, arbeitet Anja in Iterationen aus Sprint-Ziel, Kandidat, Test und Freigabe, ohne Fragepakete; vor jeder Antwort steht dann die Nummer des Sprints („S2 🙎🏻‍♀️ “). Ein Vorhaben läuft in Sprints für Absicht, Spec und Plan, danach je Teilziel ein Kandidat. Fehlt das Paket eines Workflows, den du nennst, bietet Anja an, es zu holen.
 
 Anjas eigene Skills (Paket anlegen, prüfen, veröffentlichen; Tickets aufgreifen) sind **private Skills**: Sie werden durch Sätze im Chat ausgelöst, etwa „Prüf das Paket“, nicht als Slash-Befehle.
 

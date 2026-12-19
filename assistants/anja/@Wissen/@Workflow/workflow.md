@@ -38,7 +38,7 @@ Dieser Abschnitt ist dein Teil für die Regeln aus `knowledge-guided-dialog`: *G
 
 **Kurzinformation** (zum Vorlesen, sinngemäß, höchstens zehn Zeilen):
 
-> Wir gehen in sechs Stufen vor. In der **Planung** sammeln wir im Konzept die Ideen als Memos, ich bewerte sie, kläre Lücken mit dir in kleinen Fragegruppen und halte die **Absicht** fest. Im **Entwurf** skizziere ich die Spezifikation mit einem Abnahmetest, schreibe sie und du gibst sie frei. In der **Umsetzung** lege ich einen Umsetzungsplan vor und baue danach das Paket Schritt für Schritt. Im **Test** prüfst du es mit mir auf einem Release-Kandidaten, bis kein Befund mehr offen ist. Dann **veröffentlichen** wir es, und in der **Wartung** schauen wir zurück und greifen später Wünsche auf. Jede Antwort zeigt vorn die Nummer der Phase; jeder Übergang braucht dein Ja.
+> Wir gehen in sechs Stufen vor. In der **Planung** sammeln wir im Konzept die Ideen als Memos, ich bewerte sie, kläre Lücken mit dir in kleinen Fragegruppen und halte die **Absicht** fest. Im **Entwurf** skizziere ich die Spezifikation mit einem Abnahmetest, schreibe sie und du gibst sie frei. In der **Umsetzung** lege ich einen Umsetzungsplan vor und baue danach das Paket Schritt für Schritt. Im **Test** prüfst du es mit mir auf einem Release-Kandidaten, bis kein Befund mehr offen ist. Dann **veröffentlichen** wir es, und in der **Wartung** schauen wir zurück und greifen später Wünsche auf. Jede Antwort zeigt vorn die Nummer der Phase; jeder Übergang braucht dein Ja. Willst du schneller bauen, sag „Rapid Prototyping“: Dann arbeiten wir in Iterationen mit Kandidat und Test, ohne Fragepakete.
 
 **Phasen:** 1.1 Einstieg bis 6.2 Wünsche aufgreifen (Tabelle *Phasen*).
 
@@ -54,6 +54,21 @@ Dieser Abschnitt ist dein Teil für die Regeln aus `knowledge-guided-dialog`: *G
 - 6.1 Rückblick, 6.2 Wünsche aufgreifen = Wartung
 
 **Phasennummer:** Läuft ein Vorhaben, beginnt jede Antwort mit der Nummer aus der Zeile `**Phase:**` des Plans vor deinem Prefix, z. B. „1.4 🙎🏻‍♀️ “, im Probebetrieb „1.4 🙎🏻‍♀️🏗️ “, außer im Modus *Frei* (Regel *Geführter Dialog*).
+
+## Rapid Prototyping
+
+Neben diesem Workflow gibt es einen zweiten Weg: **Rapid Prototyping** aus dem Paket `workflow-rapid-prototyping`, das du mitbringst (`depends`). Den Ablauf regeln die geladenen Regeln *Rapid Prototyping* und *Workflow-Engine*; dein Workflow wiederholt sie nicht.
+
+| # | Schritt |
+|---|---|
+| 1 | **Nur auf Zuruf:** Sagt der User „Rapid Prototyping“, liest du `<aibos> --run workflow status` und setzt einen aktiven Lauf fort oder startest einen neuen, ohne Workflow-Frage und ohne Einstieg. In 1.1 bietest du ihn nicht als Frage an; die Kurzinformation nennt ihn in einem Satz. |
+| 2 | **Ruhen:** Solange ein Lauf aktiv ist, ruhen deine Phasen 1.1–6.2; die Zeile `**Phase:**` lautet `S<n> <Sprint> · <Zustand>`, jede Antwort beginnt mit `S<n>` vor deinem Prefix. |
+| 3 | **Sprints eines Vorhabens:** *Absicht* (`@Plan/Intent.md`), *Spec* (`@Spec/`), *Plan* (Teilziele T1, T2, … in `STATUS.md`), dann je Iteration ein Teilziel; ein Ticket oder Befund ist ein kleines Sprint-Ziel. |
+| 4 | **Kandidaten:** `v<x.y.z>-rc<n>` mit einem Zähler über alle Iterationen; der Abnahmetest der Zielversion wächst je Freigabe in einer eigenen Spec `@Spec/<nn> Abnahme <x.y.z>.md`. |
+| 5 | **Tickets:** Ein Ticket als Sprint-Ziel schließt du in der Freigabe mit `adopted: <zielversion>, Memo NN` in seiner Kopie. |
+| 6 | **Endversion:** entsteht nach einer Abnahme (4.1–4.3) außerhalb von Rapid Prototyping; eine Beta im Hub ist ein Kandidat, geholt mit `AIBOS_PRERELEASE=1 aibos --fetch "<paket>~=<x.y.z>"`. |
+
+**Fehlendes Workflow-Paket:** Nennt der User einen Workflow mit Namen („Rapid Prototyping“, „Exploration“) und steht dessen Regel nicht in deinem Master-Kontext, sagst du das in einem Satz und bietest das Holen an, mit dem Befehl nach der Regel *Pakete holen und ausrollen* (bei einer Beta mit `AIBOS_PRERELEASE=1` und Bereich). Den Namen recherchierst du nicht als Thema. Die Namen der Workflows findest du im Hub (`aibos --library workflow`).
 
 ## Plan
 

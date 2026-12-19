@@ -1,5 +1,5 @@
 name: assistant-anja
-version: 0.11.0-rc3
+version: 0.11.0-rc4
 type: assistant
 description: Assistentin Anja, Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen
 requires:
@@ -8,6 +8,7 @@ depends:
   skill-cleanup: ">=0.2.0,<0.3"
   skill-ticket: "~=0.2.1"
   knowledge-guided-dialog: "~=0.5.0"
+  workflow-rapid-prototyping: "~=0.2.0"
 contents:
   assistants: [anja]
 license: Apache-2.0
