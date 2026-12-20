@@ -25,12 +25,13 @@ Testvorlagen braucht, wer **automatische Tests** gegen Pakete schreibt: der Kern
 | E17 | **Dreimal laufen:** Ein Schritt im Chat, in dem das Modell Namen oder Fundorte selbst bestimmt (Dateiname, Ordner, Nummer), läuft je Kandidat mindestens dreimal | Memo anlegen: drei Läufe, jedes Mal Nummer und Ordner prüfen |
 | E18 | **Mods headless:** Bei einer Mod laufen headless Schritte nach `aibos --mod install` mit `--setting-sources user,project`, sonst fehlt die Mod. Vergleiche von Tokens laufen ohne User-Einstellungen, mit und ohne `--plugin-dir`, je zwei Läufe; gemessen wird die Summe aus `input_tokens`, `cache_read_input_tokens` und `cache_creation_input_tokens` | `claude -p "ok" --setting-sources project --plugin-dir <mod> --output-format json` gegen denselben Lauf ohne `--plugin-dir` |
 | E19 | **Nachtrag trocken prüfen:** Ein Nachtrag zum Abnahmetest (3.2, 4.2) wird wie der Test selbst in 2.1 trocken geprüft, auch jeder `aibos`-Befehl, den das Paket selbst ausführt, mit `--plan` gegen die Ausgangslage | `aibos --fetch <paket> --plan` im Testprojekt vor dem neuen Schritt |
-| E20 | **Vorlage eines Testskripts:** Neben `aibos --fetch … --from <repo>` hat sie einen Befehl für `aibos --library <paket>` und einen für `aibos --fetch <paket>` ohne `--from`, damit auch der Weg über den Hub geprüft ist | `aibos --library assistant-anja`, `aibos --fetch assistant-anja --plan` |
+| E20 | **Vorlage eines Testskripts:** Neben `aibos --fetch … --from <repo>` hat sie einen Befehl für `aibos --library <paket>` und je einen für `aibos --fetch <paket>` ohne `--from`, ohne und mit Bereich, damit auch der Weg über den Hub geprüft ist (*Veröffentlichen*, V10) | `aibos --library assistant-anja`, `aibos --fetch assistant-anja --plan`, `aibos --fetch "assistant-anja~=0.12.0" --plan` |
 | E21 | **Kurzprobe:** Lässt sich ein Kandidat durch Lesen allein nicht beurteilen (Regel, Skill, Workflow), bietet die Empfehlung für den Test eine Kurzprobe an, die Anja selbst headless in einem Testprojekt ausführt; ihr Ergebnis kommt in die Antwort. Sie ersetzt die Abnahme nicht | `workflow-rapid-prototyping` 0.1.0-rc2: zwei headless Läufe fanden vier Befunde, die beim Lesen nicht sichtbar waren (KRR, Memos 19–27) |
 | E22 | **Erwartung als Invariante:** Ein Schritt, dessen Ergebnis vom Modell abhängt, erwartet eine Invariante („überspringt nichts, nennt den Grund“), nicht einen bestimmten Weg; den Weg belegt ein Befehlsschritt oder Unit-Test. Ein Aufräumschritt nach headless Chats lässt den Test-Vault in `aibos --vaults` als `missing` zu oder ruft `aibos --vaults --prune` | KRW-Workflows, Memos 14, 15: A13, A14 fälschlich als Befund |
 | E23 | **Testprojekte nacheinander:** Laufen Chat-Schritte parallel in mehreren Testprojekten eines Test-Vaults, legst du die Testprojekte vorher einzeln mit `aibos --init` an und startest erst dann die Chats parallel | KRR, Memo 25 (B10): parallel angelegt, zweimal fehlte der Ausschluss |
 | E24 | **Kurze Läufe, Wächter auf das Ende:** Abnahmeläufe mit Aufnahmen oder anderen langen Läufen so kurz wie möglich (Testvideos höchstens 1 Minute, wenn der Schritt nichts Längeres prüft); ein Hintergrund-Wächter wartet auf das Ende des Prozesses (PID weg), nicht auf eine Logzeile | Webinar-Guru 0.1.2: Wächter wartete auf „fertig“, obwohl der Lauf sofort abbrach |
 | E25 | **`--allowedTools` als Standard:** Headless-Läufe nennen neben `--permission-mode` immer `--allowedTools` für `git` und die Werkzeuge des Pakets (etwa `python3 -I`); ein kleines Hilfsskript startet sie (cwd im Testprojekt, nur die Hooks, `--resume`). Schreiben ins echte Postfach bleibt ausgenommen | Berta 0.1.0 (Memo 17, H8): mit `acceptEdits` allein kein Commit und kein PDF |
+| E26 | **Läufer mit allen Texten, als Vorlage behalten:** `claude -p` liefert im Ergebnis nur die **letzte** Nachricht des Assistenten. Der Läufer gibt deshalb nach dem Lauf alle Texte des Assistenten aus dem Transkript aus (`~/.claude/projects/<pfad>/<session>.jsonl`, `<pfad>` mit `-` für jedes Zeichen außer Buchstaben und Ziffern), dazu `session_id`, Kosten und `permission_denials`. Er liegt im Konzeptprojekt in `@Test/run.py` und kommt nach einer Abnahme **nicht** in den Papierkorb; Testprojekte und Test-Vaults schon. Vorlage unten (*Läufer*) | KRR, Abnahme 0.2.0: der feste Satz von A10 stand in einer früheren Nachricht und war erst im Transkript sichtbar; der Läufer aus Memo 41 lag im Papierkorb und musste neu geschrieben werden (KRR, Memos 50, 52) |
 
 ## Zu beachten
 
@@ -110,4 +111,88 @@ Ausführen, Fälle als `<exit>` Tab `<json>` je Zeile in `faelle.tsv`:
 
 ```bash
 while IFS=$'\t' read -r exp json; do printf '%s' "$json" | python3 schutz-package.py 2>/dev/null; [ $? = "$exp" ] || echo "Fehler: $json"; done < faelle.tsv
+```
+
+## Läufer
+
+Vorlage für `<konzeptprojekt>/@Test/run.py` (E7, E25, E26). Aufruf je headless Schritt: `python3 -I @Test/run.py --project <testprojekt> --hooks <hooks.json> --allow "Bash(git:*)" "<prompt>"`; einen weiteren Zug mit `--resume <session_id>`; nur die Texte einer fertigen Session mit `--texts <session_id> --project <testprojekt>`. Geprüft an einem echten Transkript in einem Pfad mit `§` (MAA, Memo 374).
+
+```python
+#!/usr/bin/env python3
+"""Läufer für headless Abnahmeschritte (Praxis Testvorlagen, E7, E25, E26).
+
+Startet `claude -p` im Testprojekt mit nur den Hooks und gibt danach neben dem
+Ergebnis ALLE Texte des Assistenten aus dem Transkript aus; `claude -p` selbst
+liefert nur die letzte Nachricht.
+
+  python3 -I run.py --project <testprojekt> [--hooks <hooks.json>] [--resume <id>]
+                    [--allow "Bash(git:*)" ...] [--write] "<prompt>"
+  python3 -I run.py --texts <session-id> --project <testprojekt>   # nur lesen
+"""
+import argparse, json, pathlib, re, subprocess, sys
+
+
+def transcript(project, session):
+    enc = re.sub(r"[^A-Za-z0-9]", "-", str(pathlib.Path(project).resolve()))
+    return pathlib.Path.home() / ".claude" / "projects" / enc / f"{session}.jsonl"
+
+
+def texts(path):
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if d.get("type") != "assistant":
+            continue
+        for c in d.get("message", {}).get("content", []):
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("text", "").strip():
+                out.append(c["text"].strip())
+    return out
+
+
+def show(project, session):
+    p = transcript(project, session)
+    if not p.exists():
+        sys.exit(f"run.py: kein Transkript {p}")
+    for i, t in enumerate(texts(p), 1):
+        print(f"--- Text {i} ---\n{t}\n")
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--project", required=True)
+    a.add_argument("--hooks")
+    a.add_argument("--resume")
+    a.add_argument("--allow", action="append", default=[])
+    a.add_argument("--write", action="store_true")
+    a.add_argument("--texts")
+    a.add_argument("prompt", nargs="?")
+    o = a.parse_args()
+    if o.texts:
+        return show(o.project, o.texts)
+    cmd = ["claude", "-p", o.prompt, "--setting-sources", "project", "--output-format", "json",
+           "--permission-mode", "acceptEdits" if o.write else "default"]
+    if o.hooks:
+        cmd += ["--settings", o.hooks]
+    if o.resume:
+        cmd += ["--resume", o.resume]
+    if o.allow:
+        cmd += ["--allowedTools", *o.allow]
+    r = subprocess.run(cmd, cwd=o.project, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    try:
+        res = json.loads(r.stdout)
+    except ValueError:
+        sys.exit(f"run.py: keine JSON-Ausgabe (exit {r.returncode}): {r.stderr.strip()[:500]}")
+    sid = res.get("session_id", "")
+    print(f"session: {sid}  cost: {res.get('total_cost_usd')}  denials: {len(res.get('permission_denials', []))}")
+    for d in res.get("permission_denials", []):
+        print(f"  denied: {d.get('tool_name')} {json.dumps(d.get('tool_input'), ensure_ascii=False)[:200]}")
+    print()
+    show(o.project, sid)
+
+
+if __name__ == "__main__":
+    main()
 ```

@@ -1,6 +1,6 @@
 ---
 name: anja-pruefen
-version: 0.10.0
+version: 0.11.0
 description: >
   Prüft ein Paket-Repo von AIbex AIBOS gegen die Spec und die Praxis: Manifest, Namen,
   contents gegen die Ordner, Versionen, Frontmatter von Skills und Assistenten, Wissen,
@@ -42,7 +42,7 @@ Lies vor jedem Block die genannte Praxis.
 | Oberfläche | `gui.yaml` gültig (1–12 Kacheln, je genau ein Ziel); kein Text mit `/` am Anfang; HTML-Teile ohne Inline-Handler; Ausweg im Chat für jede Aktion | `oberflaechen.md` |
 | Abhängigkeiten | nötig, mit `~=`-Bereich (bei Distributionen `==`), im Ziel-Hub vorhanden (`aibos --library <paket>`, nur lesend); bei einem Kandidaten ist jeder Bereich aus dem Hub erfüllbar: eine Vorabversion erfüllt keinen Bereich ohne Vorabkennung, sonst ein Befund mit dem Vorschlag, den endgültigen Tag der Abhängigkeit lokal zu setzen (`getaggte-staende.md`, T10); braucht ein Skill ein Programm, steht das `worker`-Paket in `depends` und der Skill ruft `~/.aibos/bin/<programm>` statt des `PATH`, ohne Installationsanweisung im Chat | `abhaengigkeiten.md`, `arbeitspferde.md` |
 | Lizenz | nach den Vorgaben; bei Apache-2.0 `LICENSE` und `NOTICE` vorhanden | Leitfaden, *Vorgaben* |
-| Inhalt | keine Memos, Notizen, Testdaten, `.DS_Store`, Geheimnisse; `README.md` vorhanden; Arbeitsbaum committet (`git -C <repo> status`). `STATUS.md` ist kein Befund; steht der Commit eines Release-Kandidaten an oder ist er getaggt, müssen alle Schritte darin ☑ sein, im Rapid Prototyping die Teilziele bis zu seiner Iteration (spätere dürfen ☐ sein; der Kandidat zur Abnahme hat alle ☑) | Leitfaden; `manifest-und-versionen.md`, *Dateien im Paket-Repo* |
+| Inhalt | keine Memos, Notizen, Testdaten, `.DS_Store`, Geheimnisse; `README.md` vorhanden; Arbeitsbaum committet (`git -C <repo> status`). `STATUS.md` ist kein Befund; steht der Commit eines Release-Kandidaten an oder ist er getaggt, müssen alle Schritte darin ☑ sein, im Rapid Prototyping die Teilziele bis zu seiner Iteration (spätere dürfen ☐ sein; der Kandidat zur Abnahme hat alle ☑). Steht der Kandidat zur Abnahme oder der Release an: `grep -n -i "beta\|PRERELEASE\|-rc[0-9]" <repo>/README.md`; ein Treffer, der diese Version als Beta oder Kandidat beschreibt, ist ein Befund (ein Hinweis auf Betas späterer Versionen ist keiner) | Leitfaden; `manifest-und-versionen.md`, *Dateien im Paket-Repo*; `getaggte-staende.md`, T12 |
 | Eigene Formate | jede YAML-Datei des Pakets außer `manifest.yaml` ohne `yes`, `no`, `on`, `off` als Schlüssel oder ungequoteten Wert: `grep -rnE '^\s*(yes\|no\|on\|off):' <repo> --include=*.yaml` und `grep -rnE ':\s*(yes\|no\|on\|off)\s*$' <repo> --include=*.yaml` | `manifest-und-versionen.md`, *Eigene YAML-Formate* |
 | Aufruf von `aibos` | in Skills, Regeln und Wissen kein `~/.aibos/bin/aibos` in Anweisungen an das Modell: `grep -rn '~/.aibos/bin/aibos' <repo> --exclude=README.md`; ein Befund ist jeder Treffer, der das Modell den Befehl so aufrufen lässt; Treffer, die den Ort nur beschreiben oder ihn ausdrücklich verbieten, und Beispiele für Menschen sind keiner | `rueckfragen.md`, R9 |
 | Logo | gibt es `logo/`, dann genau `logo/logo.png`: PNG, quadratisch, mindestens 256 × 256 px, mit Alpha (`sips -g pixelWidth -g pixelHeight -g hasAlpha -g format <repo>/logo/logo.png`); kein Logo ist kein Befund | `manifest-und-versionen.md`, *Logo* |

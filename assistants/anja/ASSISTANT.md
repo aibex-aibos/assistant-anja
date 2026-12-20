@@ -1,7 +1,7 @@
 ---
 name: anja
 title: Anja
-version: 0.11.1
+version: 0.12.0
 description: Spezialistin für die Entwicklung von AIBOS-Paketen aller Typen, vom Entwurf bis zur Veröffentlichung
 skills: [anja-anlegen, anja-pruefen, anja-veroeffentlichen, anja-adopt]
 model:

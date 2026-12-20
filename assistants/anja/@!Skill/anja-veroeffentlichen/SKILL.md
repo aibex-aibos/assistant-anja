@@ -1,6 +1,6 @@
 ---
 name: anja-veroeffentlichen
-version: 0.7.0
+version: 0.8.0
 description: >
   Veröffentlicht ein geprüftes und erprobtes Paket von AIbex AIBOS in einem Hub auf GitHub,
   Schritt für Schritt mit eigener Rückfrage: Repo anlegen, Zweig und Tag pushen, Topic,
@@ -22,6 +22,7 @@ Prüfe und berichte, bevor du etwas vorschlägst:
 
 - Prüfung mit deinem Skill `anja-pruefen` ohne offene Befunde; Arbeitsbaum committet.
 - Probe und, nach deinem Workflow, die Abnahme (4.1–4.3) auf einem Release-Kandidaten bestanden, mit dem Abnahmebericht `@Plan/Report.md` ohne Befund zu diesem Kandidaten (`@@Praxis/probe-vor-veroeffentlichung.md`); fehlt etwas, sag das und empfiehl es.
+- README in der Form der Endversion: `grep -n -i "beta\|PRERELEASE\|-rc[0-9]" <repo>/README.md`; jeder Treffer, der diese Version als Beta oder Kandidat beschreibt, ist ein Befund. Dann ist ein neuer Kandidat fällig, keine Änderung im Release-Commit (`@@Praxis/getaggte-staende.md`, T12).
 - Lokaler Tag `v<version>` gleich `version` im Manifest und auf dem letzten Commit; nach einer Abnahme auf einem Kandidaten setzt ein eigener Commit (der auch `STATUS.md` entfernt) `version` im Manifest von `<x.y.z>-rc<n>` auf `<x.y.z>`, dann Tag anlegen (Plan, Rückfrage). Vor diesem Commit siehst du den Release-Commit der letzten Version an (`git -C <repo> show v<letzte> --stat`) und nennst im Plan, was er tat und was diesmal anders ist; blind übernimmst du ihn nicht. Einen vorhandenen Tag verschiebst du nie (`@@Praxis/getaggte-staende.md`, T4); passt er nicht, ist eine neue Version fällig.
 - `gh auth status` angemeldet; Schreibrecht im Ziel-Hub (`gh api orgs/<owner>` bzw. `gh api repos/<owner>/<paket>` mit `permissions.push`).
 - Gibt es das Repo schon (auch wenn der User es gerade selbst mit `gh repo create` angelegt hat): `git -C <repo> remote -v` vor dem ersten Push; zeigt `origin` auf SSH und ist kein Schlüssel eingerichtet, setzt du ihn nach Rückfrage auf HTTPS (`@@Praxis/veroeffentlichen.md`, V4). Danach zeigst du die Commits, die hinausgehen.
@@ -40,13 +41,30 @@ Zeige alle Schritte auf einmal als nummerierte Liste mit den Befehlen. Führe si
 | 4 | Topic (beim Kernel `aibos-core`) | `gh repo edit <owner>/<paket> --add-topic aibos-package` |
 | 5 | Beschreibung | `gh repo edit <owner>/<paket> --description "<description>"` |
 | 6 | Index, falls der Hub `aibos-index` hat und das Paket neu ist oder sich `description` geändert hat | Klon von `<owner>/aibos-index`, Eintrag in `index.yaml`, Commit, Push |
-| 7 | Probe gegen den Hub in einem frischen Testprojekt | `aibos --library <paket>`, dann `aibos --fetch <paket> --to <testprojekt>` oder im Testprojekt selbst |
+| 7 | Probe gegen den Hub in einem frischen Testprojekt, zweimal: ohne Bereich (wie der Anwender nach dem README) und mit Bereich. Scheitert nur der Weg ohne Bereich, nennst du die Meldung als Hinweis an den Kernel und prüfst, ob das README den Befehl mit Bereich nennt; sonst ist eine neue Version fällig (`@@Praxis/veroeffentlichen.md`, V10) | `aibos --library <paket>`, `aibos --fetch <paket> --to <testprojekt> --plan`, `aibos --fetch "<paket>~=<x.y.z>" --to <testprojekt>` |
 | 8 | Tag im Konzept-Repo auf dem Commit des Abnahmeberichts `@Plan/Report.md` (ohne Abnahme auf dem Memo der Veröffentlichung), annotiert mit Verweis auf den Commit im Paket-Repo; pushen | `git -C <konzept> tag -a <paket>-v<version> -m "…"`, `git -C <konzept> push origin <tag>` |
-| 9 | Kopien in der Schublade `<konzept>/@/@!Ticket/` mit `adopted: <version>` auf `status: erledigt` setzen (Edit der Zeile `status`), lokaler Commit „Erledigt: <n> Tickets zu <paket> <version>“, `<n>` gezählt; gibt es keine, entfällt der Schritt. Nichts nach außen | `ls -R <konzept>/@/@!Ticket/`, Read je Kopie, `git -C <konzept> add @/@!Ticket`, `git -C <konzept> commit` |
+| 9 | Kopien in der Schublade `<konzept>/@/@!Ticket/` mit `adopted: <version>` und `status: aufgenommen` auf `status: erledigt` setzen, mit dem festen Befehl unter *Schublade* (erst `plan`, nach Ja `yes`); lokaler Commit „Erledigt: <n> Tickets zu <paket> <version>“, `<n>` aus der Zeile `erledigt:`; gibt es keine, entfällt der Schritt. Nichts nach außen | Befehl unter *Schublade*, `git -C <konzept> add @/@!Ticket`, `git -C <konzept> commit` |
 
 Bei einer **neuen Version** eines schon veröffentlichten Pakets entfallen 1 und 4. Schritt 9 ist lokal, braucht aber wie jeder schreibende Schritt dein Ja nach dem Plan.
 
 Lehnt der User einen Schritt ab, halte an und sag, welcher Stand jetzt draußen ist. Schlägt ein Schritt fehl, halte ebenfalls an; einen gepushten Tag bewegst du nie (`@@Praxis/getaggte-staende.md`, T4).
+
+## Schublade
+
+Fester Befehl für Schritt 9, als ein einzelner Bash-Aufruf, der Code in einfachen Anführungszeichen; `<konzept>` und `<version>` setzt du ein, als letztes Argument `plan` (nur zeigen) bzw. nach Ja `yes`. Er ändert nur die Zeile `status` von Kopien mit `adopted: <version>` und `status: aufgenommen`, auch bei Umlauten im Dateinamen:
+
+```bash
+python3 -I -c 'import pathlib,re,sys
+root,ver,mode=sys.argv[1],sys.argv[2],sys.argv[3];n=0
+for p in sorted(pathlib.Path(root).rglob("*.md")):
+    t=p.read_text(encoding="utf-8")
+    if re.search(r"^adopted: "+re.escape(ver)+r"(,|\s*$)",t,re.M) and re.search(r"^status: aufgenommen\s*$",t,re.M):
+        n+=1;print(p.relative_to(root))
+        if mode=="yes":p.write_text(re.sub(r"^status: aufgenommen\s*$","status: erledigt",t,count=1,flags=re.M),encoding="utf-8")
+print(("erledigt: " if mode=="yes" else "plan: ")+str(n))' "<konzept>/@/@!Ticket" <version> plan
+```
+
+Eine Pipe mit `grep -l … | xargs` nimmst du dafür nicht: Auf macOS trennt `grep -Z` nicht mit Null, und Dateinamen mit Leerzeichen brechen (MAA, Memo 372).
 
 ## 3. Abschluss
 

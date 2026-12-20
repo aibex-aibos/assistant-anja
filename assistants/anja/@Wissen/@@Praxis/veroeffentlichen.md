@@ -6,7 +6,7 @@ Jeder Schritt ist nach außen wirksam und bekommt eine **eigene Rückfrage**.
 
 | # | Schritt | Wie |
 |---|---|---|
-| V1 | Abnahme auf einem Release-Kandidaten bestanden; Commit, der `version` im Manifest von `<x.y.z>-rc<n>` auf `<x.y.z>` setzt, getaggt mit `v<x.y.z>`; die Elemente tragen schon `<x.y.z>` | `git -C <repo> status`, Manifest lesen |
+| V1 | Abnahme auf einem Release-Kandidaten bestanden, README schon in der Form der Endversion (*Getaggte Stände*, T12); Commit, der `version` im Manifest von `<x.y.z>-rc<n>` auf `<x.y.z>` setzt, getaggt mit `v<x.y.z>`; die Elemente tragen schon `<x.y.z>` | `git -C <repo> status`, Manifest lesen |
 | V2 | Hub, Owner, Sichtbarkeit aus den Vorgaben des Users; sonst fragen. Öffentlich heißt: `aibos --fetch` braucht keine Anmeldung | Regel *AIBOS-Pakete — Vorgaben* |
 | V3 | **Beim Kernel:** Begleitpakete, die die neue Version braucht (deren `requires.aibos` erst zu ihr passt), vor oder mit dem Kernel veröffentlichen; sonst bricht `aibos --activate` bei Usern ab oder findet keine passende Version | v0.6.0: Begleitpakete mit `<0.7` (V0.6, Memo 51) |
 | V3a | **Liste der Begleitpakete aus dem Hub:** Für einen Kernel-Release holst du die Liste der Begleitpakete aus dem Hub (alle Repos mit Topic `aibos-package`), nicht aus den Konzept-Workspaces, und zählst sie vor dem ersten Kandidaten gegen den Hub. Jedes Paket der Liste bekommt einen Kandidaten und einen Endtag, auch eines, dessen Konzeptprojekt in einem anderen Vault liegt | `gh repo list <owner> --topic aibos-package --limit 200 --json name` |
@@ -16,7 +16,7 @@ Jeder Schritt ist nach außen wirksam und bekommt eine **eigene Rückfrage**.
 | V7 | Topic **`aibos-package`** setzen (beim Kernel `aibos-core`) | `gh repo edit <owner>/<paket> --add-topic aibos-package` |
 | V8 | Eintrag in `aibos-index` des Hubs (`index.yaml`: `name`, `type`, `description`), falls der Hub einen Index hat | Commit und Push in `<owner>/aibos-index` |
 | V9 | Beschreibung des Repos setzen (ein Satz, wie `description`) | `gh repo edit <owner>/<paket> --description "…"` |
-| V10 | Probe gegen den echten Hub in einem frischen Testprojekt | `aibos --library <paket>`, `aibos --fetch <paket> --to <testprojekt>` |
+| V10 | Probe gegen den echten Hub in einem frischen Testprojekt, **zweimal**: ohne Bereich, wie ein Anwender nach dem README holt, und mit Bereich `~=<x.y.z>`. Scheitert nur der Weg ohne Bereich, ist das ein Hinweis an den Kernel und eine Zeile im README, kein Halt | `aibos --library <paket>`, `aibos --fetch <paket> --to <testprojekt> --plan`, `aibos --fetch "<paket>~=<x.y.z>" --to <testprojekt>`. Anja 0.11.0: ohne Bereich Abbruch am Manifest von 0.4.0, mit Bereich geholt; README in 0.11.1 nachgeführt (MAA, Memos 371–373) |
 | V11 | Tag `<paket>-v<version>` im Konzept-Repo auf dem Commit des Abnahmeberichts `@Plan/Report.md` (ohne Abnahme auf dem Memo der Veröffentlichung), mit Verweis auf den Commit im Paket-Repo; pushen (V5 gilt auch hier) | annotierter Tag |
 | V12 | Ergebnis als Memo im Konzeptprojekt | — |
 
