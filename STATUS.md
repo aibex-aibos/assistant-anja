@@ -13,3 +13,5 @@ Rapid Prototyping, Läufe `rp-2026-12-18-01` und `rp-2026-12-19-01` (Konzeptproj
 | T5 | Assistenten und Skills | Rollentext (*Personalität*, *Grenzen*); Praxis `inhalt-eines-assistenten.md`; `anja-anlegen` Schritt 5; Vorlage *Selbstverbesserung*; Inhaltsverzeichnis | TK7, TK21, TK24, TK25, TK26, TK27, TK28, V32 | `anja-pruefen` über das ganze Paket ohne Befund; Kurzprobe headless: Zwischenmeldung mit Prefix | `v0.11.0-rc7` | ☑ | Rollentext (Zwischenmeldungen, Arbeitsverzeichnis); Praxis *Inhalt eines Assistenten* (Personalität, feste Schritte, Verhalten vor `-rc1`, Daten Dritter), *Rückfragen* R13; `anja-pruefen` Block *Assistent*; `anja-anlegen` Schritt 5; Workflow 1.2, 2.1 |
 
 Danach: Stopp und Abschluss des Laufs mit der Beta des letzten freigegebenen Kandidaten; die Endversion 0.11.0 nach der Abnahme (Spec 06).
+
+**Abnahme (4.2):** `v0.11.0-rc8` behebt B101 (Kurzprobe als Satz im Rollentext, *Dein Handwerk*, Schritt *Probe*; MAA, Memo 366).
